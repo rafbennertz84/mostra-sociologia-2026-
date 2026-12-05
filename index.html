@@ -3590,6 +3590,24 @@ select, input[type="text"], input[type="password"], textarea {
                 </span>
             </div>
 
+            <!-- Aviso Oficial de Encerramento do Prazo (Modo 100% Somente Leitura) -->
+            <div id="bannerPrazoExpiradoCapa" style="background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%); border: 2px solid #dc2626; border-left: 6px solid #991b1b; border-radius: 10px; padding: 1.05rem 1.3rem; margin-bottom: 1.8rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.9rem; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.08);">
+                <div style="display: flex; align-items: flex-start; gap: 0.75rem; flex: 1; min-width: 260px;">
+                    <span style="font-size: 1.6rem; line-height: 1.1;">🔒</span>
+                    <div>
+                        <strong style="color: #991b1b; font-size: 0.94rem; display: block; margin-bottom: 0.2rem;">
+                            PRAZO EXPIRADO — PORTAL EM MODO 100% SOMENTE LEITURA
+                        </strong>
+                        <div style="color: #7f1d1d; font-size: 0.82rem; line-height: 1.5;">
+                            O período oficial de avaliações da 1ª Mostra de Sociologia (<strong>Edição Vespertino — 24/11/2026</strong> e <strong>Edição Matutino — 02/12/2026</strong>) foi encerrado. Novas avaliações e alterações estão bloqueadas. Casos especiais são analisados pela <strong>Equipe Pedagógica somente mediante solicitação manuscrita</strong>. Todo o conteúdo pedagógico, gráficos, listas e certificados seguem disponíveis para consulta.
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="abrirModalPrazoExpirado()" style="background: #991b1b; color: #ffffff; border: none; font-weight: 800; font-size: 0.8rem; padding: 0.65rem 1.05rem; border-radius: 8px; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 8px rgba(153, 27, 27, 0.28);">
+                    📄 Ver Aviso e Modelo Manuscrito
+                </button>
+            </div>
+
             <!-- Boas-Vindas e Apresentação do Professor -->
             <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
                 <div style="display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;">
@@ -12975,16 +12993,25 @@ select, input[type="text"], input[type="password"], textarea {
                 </div>
 
                 <!-- ========================================================= -->
-                <!-- 🎓 IDENTIFICAÇÃO DIRETA DO ESTUDANTE (SEM E-MAIL/GMAIL)   -->
+                <!-- 🎓 IDENTIFICAÇÃO DIRETA DO ESTUDANTE (MODO SOMENTE LEITURA) -->
                 <!-- ========================================================= -->
                 <div id="authLockMissao" style="background: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px; padding: 1.8rem 1.4rem; margin-bottom: 1.5rem; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);">
+                    <div style="background: #fef2f2; border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; border-radius: 10px; padding: 0.85rem 1.05rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem;">
+                        <div style="font-size: 0.82rem; color: #7f1d1d; line-height: 1.48; flex: 1; min-width: 240px;">
+                            <strong>🔒 Prazo de avaliações encerrado</strong> (Vespertino — 24/11/2026 • Matutino — 02/12/2026). O portal está em <strong>modo 100% somente leitura</strong>: identifique-se abaixo apenas para consultar suas avaliações já registradas, o catálogo de bancadas ou emitir seu certificado.
+                        </div>
+                        <button type="button" onclick="abrirModalPrazoExpirado()" style="background: #991b1b; color: #ffffff; border: none; font-weight: 700; font-size: 0.76rem; padding: 0.5rem 0.85rem; border-radius: 6px; cursor: pointer; white-space: nowrap;">
+                            📄 Aviso e Modelo Manuscrito
+                        </button>
+                    </div>
+
                     <div style="text-align: center; margin-bottom: 1.2rem;">
                         <div style="font-size: 2.2rem; margin-bottom: 0.4rem;">🎓</div>
                         <h3 style="font-family: 'Merriweather', serif; font-size: 1.22rem; color: #0f172a; margin: 0 0 0.4rem 0;">
-                            Identifique-se para Começar a Avaliar
+                            Identifique-se para Consultar suas Avaliações e Certificado
                         </h3>
                         <p style="color: #334155; font-size: 0.88rem; max-width: 600px; margin: 0 auto; line-height: 1.5;">
-                            <strong>Não precisa de Gmail nem senha!</strong> Basta escolher sua turma e selecionar ou digitar seu nome completo abaixo para liberar as avaliações imediatamente:
+                            <strong>Modo somente leitura:</strong> escolha sua turma e selecione ou digite seu nome completo abaixo para consultar seus registros já realizados (não é mais possível registrar novas avaliações):
                         </p>
                     </div>
 
@@ -13029,7 +13056,7 @@ select, input[type="text"], input[type="password"], textarea {
                         </div>
 
                         <button type="button" onclick="confirmarEntradaInlineEstudante()" style="width: 100%; background: linear-gradient(135deg, #0f766e, #16a34a); color: #ffffff; border: none; font-weight: 800; font-size: 0.96rem; padding: 0.9rem 1.2rem; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.28);">
-                            ✅ Entrar e Começar a Avaliar
+                            🔍 Entrar em Modo Leitura (Consultar Avaliações e Certificado)
                         </button>
                     </div>
 
@@ -13039,24 +13066,39 @@ select, input[type="text"], input[type="password"], textarea {
                 </div>
 
                 <!-- ========================================================= -->
-                <!-- 🗂️ SUB-ABAS DA MISSÃO (LIBERADO APÓS LOGIN GOOGLE)        -->
+                <!-- 🗂️ SUB-ABAS DA MISSÃO (MODO SOMENTE LEITURA PÓS-MOSTRA)   -->
                 <!-- ========================================================= -->
                 <div id="painelBancaDiscente" style="display: none; background: white; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 1.5rem 1.8rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
                     <div class="missao-tabs-bar">
-                        <button type="button" class="missao-tab-btn active" id="btnMissaoTabAvaliar" onclick="alternarAbaMissao('avaliar')">📝 Avaliar Bancada</button>
+                        <button type="button" class="missao-tab-btn active" id="btnMissaoTabAvaliar" onclick="alternarAbaMissao('avaliar')">🔒 Avaliar Bancada (Encerrado)</button>
                         <button type="button" class="missao-tab-btn" id="btnMissaoTabMinhas" onclick="alternarAbaMissao('minhas')">📋 Minhas Avaliações (<span id="countMeusAvaliados">0</span> / 8)</button>
                         <button type="button" class="missao-tab-btn" id="btnMissaoTabEnem" onclick="alternarAbaMissao('enem')">🎮 Meu Histórico ENEM</button>
                     </div>
 
-                    <!-- ABA 1: FORMULÁRIO DE AVALIAÇÃO DA BANCADA -->
+                    <!-- ABA 1: AVISO DE ENCERRAMENTO E MODELO MANUSCRITO -->
                     <div id="missaoPaneAvaliar" class="missao-tab-pane active">
-                        <div style="margin-bottom: 1rem;">
-                            <label for="discSelectTrabalho" style="display: block; font-size: 0.82rem; font-weight: 700; color: #1e3a8a; margin-bottom: 0.35rem;">Selecione a Bancada dos Colegas para Avaliar:</label>
-                            <select id="discSelectTrabalho" onchange="carregarIntegrantesDiscente()" style="width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none; background: #f8fafc;">
-                                <option value="">Selecione o trabalho que você está visitando...</option>
+                        <div style="background: #fef2f2; border: 2px solid #dc2626; border-radius: 12px; padding: 1.15rem; margin-bottom: 1.15rem; text-align: center;">
+                            <img class="img-aviso-prazo-expirado" alt="Prazo Expirado — Novas avaliações bloqueadas. Casos especiais devem ser tratados com a Equipe Pedagógica mediante solicitação manuscrita." style="width: 100%; max-width: 760px; height: auto; border-radius: 10px; border: 1.5px solid #fca5a5; box-shadow: 0 6px 18px rgba(127, 29, 29, 0.14); display: block; margin: 0 auto 1rem auto;">
+                            <div style="display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap;">
+                                <button type="button" onclick="abrirModalPrazoExpirado()" style="background: #991b1b; color: #ffffff; border: none; font-weight: 800; font-size: 0.84rem; padding: 0.7rem 1.15rem; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 10px rgba(153, 27, 27, 0.3);">
+                                    📄 Abrir Modelo Obrigatório de Solicitação Manuscrita
+                                </button>
+                                <button type="button" onclick="alternarAbaMissao('minhas')" style="background: #1e3a8a; color: #ffffff; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.7rem 1.05rem; border-radius: 8px; cursor: pointer;">
+                                    📋 Consultar Minhas Avaliações Já Registradas
+                                </button>
+                                <button type="button" onclick="alternarAbaMissao('enem')" style="background: #0f766e; color: #ffffff; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.7rem 1.05rem; border-radius: 8px; cursor: pointer;">
+                                    🎮 Ver Meu Histórico ENEM
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 1rem; opacity: 0.75;">
+                            <label for="discSelectTrabalho" style="display: block; font-size: 0.82rem; font-weight: 700; color: #991b1b; margin-bottom: 0.35rem;">🔒 Seleção de Bancada para Avaliação (Encerrada — Somente Leitura):</label>
+                            <select id="discSelectTrabalho" onchange="carregarIntegrantesDiscente()" style="width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #fca5a5; border-radius: 8px; font-size: 0.9rem; outline: none; background: #fef2f2; color: #7f1d1d;">
+                                <option value="">Prazo expirado — novas avaliações bloqueadas...</option>
                             </select>
-                            <div style="font-size: 0.74rem; color: #64748b; margin-top: 0.3rem;">
-                                🔒 Sua própria bancada fica bloqueada automaticamente e cada equipe é avaliada uma única vez. Meta obrigatória: <strong>8 trabalhos avaliados</strong>.
+                            <div style="font-size: 0.74rem; color: #991b1b; margin-top: 0.3rem;">
+                                🔒 Período oficial encerrado (Vespertino — 24/11/2026 • Matutino — 02/12/2026). Casos especiais exigem <strong>solicitação manuscrita</strong> entregue à Equipe Pedagógica.
                             </div>
                         </div>
 
@@ -13185,8 +13227,8 @@ select, input[type="text"], input[type="password"], textarea {
                                 <div id="gameBadgeTitle" style="font-size: 0.95rem; font-weight: 700; color: #1e3a8a;">🐣 Observador Inicial</div>
                             </div>
                             <div style="display: flex; gap: 0.5rem;">
-                                <button type="button" onclick="navegarParaSubpagina('eixos')" style="background: #2563eb; color: white; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 6px; cursor: pointer;">📚 Responder nos Eixos</button>
-                                <button type="button" onclick="navegarParaSubpagina('diagnostico')" style="background: #059669; color: white; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 6px; cursor: pointer;">📊 Responder no Diagnóstico</button>
+                                <button type="button" onclick="navegarParaSubpagina('eixos')" style="background: #2563eb; color: white; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 6px; cursor: pointer;">📚 Consultar nos Eixos</button>
+                                <button type="button" onclick="navegarParaSubpagina('diagnostico')" style="background: #059669; color: white; border: none; font-size: 0.8rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 6px; cursor: pointer;">📊 Consultar Diagnóstico</button>
                             </div>
                         </div>
                         <div id="gameCompletedList" style="font-size: 0.84rem; color: #475569; line-height: 1.6; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
@@ -13232,8 +13274,13 @@ select, input[type="text"], input[type="password"], textarea {
                     </div>
                 </div>
 
-                <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.82rem; color: #92400e; margin-bottom: 1rem;">
-                    ⚡ <strong>Nota de Prioridade para Estudantes Avaliadores:</strong> Ao avaliar um grupo na aba <strong>"🎯 A Missão dos/as Estudantes"</strong>, a questão do ENEM correspondente àquela bancada é exibida diretamente dentro da ficha de avaliação e deve ser respondida lá para liberar o envio. Todas as respostas ficam sincronizadas automaticamente!
+                <div style="background: #fef2f2; border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; padding: 0.85rem 1.05rem; border-radius: 0 8px 8px 0; font-size: 0.82rem; color: #7f1d1d; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem;">
+                    <div style="flex: 1; min-width: 240px; line-height: 1.48;">
+                        🔒 <strong>Modo 100% Somente Leitura (Prazo Encerrado):</strong> O período oficial de envio de respostas e avaliações da 1ª Mostra de Sociologia (<strong>Vespertino — 24/11/2026</strong> e <strong>Matutino — 02/12/2026</strong>) foi encerrado. As 40 questões do ENEM permanecem abertas apenas para leitura, estudo e consulta de registros anteriores.
+                    </div>
+                    <button type="button" onclick="abrirModalPrazoExpirado()" style="background: #991b1b; color: #ffffff; border: none; font-weight: 700; font-size: 0.76rem; padding: 0.5rem 0.85rem; border-radius: 6px; cursor: pointer; white-space: nowrap;">
+                        📄 Ver Aviso e Modelo Manuscrito
+                    </button>
                 </div>
 
                 <!-- Filtro rápido por Eixo -->
@@ -13566,8 +13613,18 @@ select, input[type="text"], input[type="password"], textarea {
                     </div>
                 </div>
 
-                <!-- Formulário de Avaliação da Banca -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+                <!-- Aviso de Congelamento Pós-Mostra na Banca Docente -->
+                <div style="background: #fef2f2; border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+                    <div style="font-size: 0.82rem; color: #7f1d1d; line-height: 1.5; flex: 1; min-width: 240px;">
+                        <strong>🔒 Banca em Modo 100% Somente Leitura (Arquivo Oficial Pós-Mostra):</strong> O lançamento de novas avaliações docentes e discentes foi encerrado (Edições: <strong>Vespertino — 24/11/2026</strong> e <strong>Matutino — 02/12/2026</strong>). As ferramentas de <strong>exportação CSV/Excel</strong>, <strong>Auditoria Bidirecional</strong>, <strong>Relatório Pedagógico (.DOC)</strong> e <strong>Certificado Docente</strong> permanecem 100% disponíveis.
+                    </div>
+                    <button type="button" onclick="abrirModalPrazoExpirado()" style="background: #991b1b; color: #ffffff; border: none; font-weight: 700; font-size: 0.76rem; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; white-space: nowrap;">
+                        📄 Aviso e Modelo Manuscrito
+                    </button>
+                </div>
+
+                <!-- Formulário de Avaliação da Banca (Bloqueado em Modo Leitura) -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; opacity: 0.78;">
                     <div>
                         <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.3rem;">Professor(a) Avaliador(a):</label>
                         <input type="text" id="bancaNomeProfessor" oninput="if(typeof atualizarEstadoEnvioDocente==='function') atualizarEstadoEnvioDocente()" placeholder="Ex: Prof. Dr. Rafael Bennertz" style="width: 100%; padding: 0.6rem 0.8rem; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; outline: none;">
@@ -13732,6 +13789,61 @@ select, input[type="text"], input[type="password"], textarea {
                                 </button>
                                 <button type="button" onclick="abrirModalRelatorioTexto()" style="flex: 1; min-width: 130px; background: #475569; color: white; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.65rem 0.8rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
                                     🖨️ Visualizar / Imprimir
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Documento 3: Boletim Oficial de Presença e Notas por Turma + BNCC (PDF) -->
+                        <div style="background: white; border: 2px solid #0284c7; border-radius: 8px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; grid-column: 1 / -1;">
+                            <div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <span style="font-size: 1.6rem;">📑</span>
+                                        <strong style="color: #0f172a; font-size: 0.98rem;">Boletim de Presença e Notas por Turma + Descrições BNCC por Área (PDF)</strong>
+                                    </div>
+                                    <span style="background: #e0f2fe; color: #0369a1; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 999px;">
+                                        Dados ao Vivo do Firebase • Maior Espaçamento
+                                    </span>
+                                </div>
+                                <p style="font-size: 0.82rem; color: #475569; line-height: 1.5; margin: 0 0 0.85rem 0;">
+                                    Gera o documento oficial pronto para salvar em <strong>PDF</strong> (mesmo layout da <em>Lista de Presença e Notas</em>, com <strong>maior espaçamento entre caracteres e linhas</strong>), contendo as <strong>4 descrições personalizadas por Área da BNCC</strong> para o diário de classe (CHSA, Linguagens, Matemática e Ciências da Natureza), explicação didática da Nota 2, data/horário de geração e tabelas separadas por <strong>turma e trabalho apresentado</strong> (<strong>Nota 1, Nota 2, Nota 3 e Média</strong>).
+                                </p>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.8rem; margin-bottom: 0.85rem;">
+                                    <div>
+                                        <label for="selectFiltroTurnoPDF" style="display: block; font-size: 0.75rem; font-weight: 700; color: #1e3a8a; margin-bottom: 0.25rem;">Edição / Turma:</label>
+                                        <select id="selectFiltroTurnoPDF" style="width: 100%; padding: 0.48rem 0.65rem; border: 1.5px solid #94a3b8; border-radius: 6px; font-size: 0.82rem; background: white;">
+                                            <option value="todas">Todas as Turmas (Vespertino 24/11 + Matutino 02/12)</option>
+                                            <option value="tarde">Edição Vespertino — 24/11/2026 (Tarde/Noite)</option>
+                                            <option value="manha">Edição Matutino — 02/12/2026 (Manhã)</option>
+                                            <option value="101">Turma 101</option><option value="102">Turma 102</option><option value="103">Turma 103</option><option value="104">Turma 104</option>
+                                            <option value="105">Turma 105</option><option value="106">Turma 106</option><option value="107">Turma 107</option><option value="108">Turma 108</option>
+                                            <option value="201">Turma 201</option><option value="202">Turma 202</option><option value="203">Turma 203</option><option value="204">Turma 204</option>
+                                            <option value="205">Turma 205</option><option value="206">Turma 206</option><option value="207">Turma 207</option><option value="208">Turma 208</option>
+                                            <option value="301">Turma 301</option><option value="302">Turma 302</option><option value="303">Turma 303</option><option value="304">Turma 304</option>
+                                            <option value="305">Turma 305</option><option value="306">Turma 306</option><option value="307">Turma 307</option><option value="308">Turma 308</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="selectBaseAlunosPDF" style="display: block; font-size: 0.75rem; font-weight: 700; color: #1e3a8a; margin-bottom: 0.25rem;">Estudantes Incluídos:</label>
+                                        <select id="selectBaseAlunosPDF" style="width: 100%; padding: 0.48rem 0.65rem; border: 1.5px solid #94a3b8; border-radius: 6px; font-size: 0.82rem; background: white;">
+                                            <option value="presentes">Apenas Presentes (com avaliações registradas)</option>
+                                            <option value="todos">Todos os Estudantes Cadastrados nas Turmas</option>
+                                        </select>
+                                    </div>
+                                    <div style="display: flex; align-items: center;">
+                                        <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 600; color: #1e293b; cursor: pointer;">
+                                            <input type="checkbox" id="chkQuebraPaginaTurmaPDF" checked>
+                                            Iniciar cada turma em nova página (para entrega individual por turma)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                                <button type="button" onclick="gerarBoletimNotasPorTurmaPDF('notas')" style="flex: 2; min-width: 220px; background: #0284c7; color: white; border: none; font-weight: 800; font-size: 0.86rem; padding: 0.72rem 1.1rem; border-radius: 7px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);">
+                                    🖨️ Gerar Relatório de Notas por Turma + BNCC (PDF)
+                                </button>
+                                <button type="button" onclick="gerarBoletimNotasPorTurmaPDF('redflag')" style="flex: 1; min-width: 200px; background: #991b1b; color: white; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.72rem 1rem; border-radius: 7px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+                                    🚩 Relatório Red Flag (PDF)
                                 </button>
                             </div>
                         </div>
@@ -14501,6 +14613,120 @@ select, input[type="text"], input[type="password"], textarea {
         </div>
     </div>
 
+    <!-- ========================================================================= -->
+    <!-- MODAL OFICIAL: PRAZO EXPIRADO & MODELO DE SOLICITAÇÃO MANUSCRITA          -->
+    <!-- ========================================================================= -->
+    <div id="modalPrazoExpirado" role="dialog" aria-modal="true" aria-labelledby="tituloModalPrazoExpirado" onclick="if(event.target===this) fecharModalPrazoExpirado();" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.84); z-index: 10150; align-items: center; justify-content: center; padding: 0.9rem; backdrop-filter: blur(5px); box-sizing: border-box;">
+        <div id="modalPrazoExpiradoCard" onclick="event.stopPropagation();" style="background: #ffffff; border-radius: 14px; max-width: 820px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.48); border: 2px solid #dc2626;">
+            <!-- Cabeçalho -->
+            <div style="background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%); color: #ffffff; padding: 0.95rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; border-bottom: 3px solid #f59e0b; flex-shrink: 0;">
+                <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                    <span style="font-size: 1.35rem;">🔒</span>
+                    <div>
+                        <h3 id="tituloModalPrazoExpirado" style="margin: 0; font-family: 'Merriweather', serif; font-size: 1.05rem; color: #ffffff; line-height: 1.3;">
+                            Prazo Expirado — Novas Avaliações Bloqueadas
+                        </h3>
+                        <div style="font-size: 0.74rem; color: #fde68a; font-weight: 600;">
+                            Portal 100% Somente Leitura • Vespertino (24/11/2026) &amp; Matutino (02/12/2026)
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalPrazoExpirado()" title="Fechar aviso" style="background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.9rem; font-weight: 800; cursor: pointer; flex-shrink: 0;">
+                    ✕ Fechar
+                </button>
+            </div>
+
+            <!-- Corpo com rolagem -->
+            <div id="modalPrazoExpiradoBody" style="flex: 1; overflow-y: auto; padding: 1.2rem 1.35rem; background: #f8fafc;">
+                <!-- Imagem Oficial do Aviso (Proposta 2) -->
+                <div style="background: #ffffff; border: 1.5px solid #fecaca; border-radius: 12px; padding: 0.65rem; margin-bottom: 1.15rem; box-shadow: 0 4px 14px rgba(127, 29, 29, 0.1);">
+                    <img id="imgAvisoPrazoExpirado" class="img-aviso-prazo-expirado" alt="Prazo Expirado — O período de avaliações da 1ª Mostra de Sociologia (Vespertino 24/11/2026 e Matutino 02/12/2026) foi encerrado. Casos especiais deverão ser discutidos com a Equipe Pedagógica somente mediante solicitação manuscrita." style="width: 100%; height: auto; display: block; border-radius: 8px;">
+                </div>
+
+                <!-- Modelo Obrigatório de Solicitação Manuscrita -->
+                <div id="boxModeloSolicitacaoManuscrita" style="background: #ffffff; border: 2px solid #1e3a8a; border-radius: 12px; padding: 1.2rem 1.3rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 0.75rem; margin-bottom: 0.9rem;">
+                        <div>
+                            <span style="display: inline-block; background: #fee2e2; color: #991b1b; font-size: 0.71rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em;">
+                                ✍️ Obrigatório Escrever à Mão (Manuscrito)
+                            </span>
+                            <h4 style="margin: 0.35rem 0 0 0; font-family: 'Merriweather', serif; font-size: 1rem; color: #0f172a;">
+                                Modelo de Solicitação Manuscrita para Casos Especiais
+                            </h4>
+                        </div>
+                        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                            <button type="button" onclick="copiarModeloSolicitacaoManuscrita()" style="background: #eff6ff; color: #1d4ed8; border: 1.5px solid #93c5fd; font-weight: 700; font-size: 0.78rem; padding: 0.45rem 0.8rem; border-radius: 6px; cursor: pointer;">
+                                📋 Copiar Texto
+                            </button>
+                            <button type="button" onclick="imprimirModeloSolicitacaoManuscrita()" style="background: #1e3a8a; color: #ffffff; border: none; font-weight: 700; font-size: 0.78rem; padding: 0.45rem 0.85rem; border-radius: 6px; cursor: pointer;">
+                                🖨️ Imprimir Modelo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background: #fffbeb; border-left: 4px solid #d97706; padding: 0.65rem 0.85rem; border-radius: 0 8px 8px 0; font-size: 0.8rem; color: #92400e; margin-bottom: 0.9rem; line-height: 1.48;">
+                        <strong>Instrução importante:</strong> copie integralmente o texto abaixo <strong>à mão (manuscrito)</strong> em folha pautada ou ofício, preencha seus dados, assine (com assinatura do responsável legal se menor de 18 anos) e entregue presencialmente à <strong>Equipe Pedagógica</strong> para análise de <strong>deferimento ou indeferimento</strong>.
+                    </div>
+
+                    <pre id="textoModeloSolicitacaoManuscrita" style="white-space: pre-wrap; word-break: break-word; font-family: 'Georgia', 'Times New Roman', serif; font-size: 0.86rem; line-height: 1.65; color: #0f172a; background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 8px; padding: 1.05rem 1.15rem; margin: 0;">SOLICITAÇÃO DE ANÁLISE DE CASO ESPECIAL — 1ª MOSTRA DE SOCIOLOGIA (2026)
+
+À Equipe Pedagógica e ao Professor de Sociologia
+EEEM Prof.ª Margot Terezinha Noal Giacomazzi — Canoas / RS
+
+Eu, ______________________________________________________________________,
+estudante da Turma __________, venho respeitosamente solicitar à Equipe Pedagógica a análise de situação excepcional referente à minha participação / avaliação na 1ª Mostra de Sociologia (2026).
+
+Edição da Mostra referente à solicitação (marcar com X):
+(   ) Edição Vespertino — 24/11/2026
+(   ) Edição Matutino — 02/12/2026
+
+1. Descrição do ocorrido / Justificativa:
+(Relate de forma clara o motivo da solicitação, indicando o turno, a bancada ou grupo envolvido e eventuais comprovantes anexos, como atestado médico ou justificativa escolar.)
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+
+2. Pedido específico:
+(Informe claramente o que está sendo solicitado à Equipe Pedagógica.)
+___________________________________________________________________________
+___________________________________________________________________________
+___________________________________________________________________________
+
+Declaro estar ciente de que a presente solicitação será submetida à análise da Equipe Pedagógica e da docência responsável, podendo resultar em DEFERIMENTO ou INDEFERIMENTO, conforme os critérios pedagógicos e o regimento escolar.
+
+Canoas/RS, ______ de ____________________ de 2026.
+
+__________________________________________________
+Assinatura do(a) Estudante
+
+__________________________________________________
+Assinatura do(a) Responsável Legal (obrigatória para menores de 18 anos)
+
+---------------------------------------------------------------------------
+RESERVADO À EQUIPE PEDAGÓGICA:
+(   ) DEFERIDO     (   ) INDEFERIDO     Data: ____/____/2026
+Observações / Assinatura: _________________________________________________</pre>
+                </div>
+            </div>
+
+            <!-- Rodapé -->
+            <div style="background: #ffffff; border-top: 1px solid #e2e8f0; padding: 0.8rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; flex-shrink: 0;">
+                <span style="font-size: 0.76rem; color: #475569;">
+                    🔒 Consultas, relatórios, listas e emissão de certificados permanecem disponíveis em modo leitura.
+                </span>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" onclick="imprimirModeloSolicitacaoManuscrita()" style="background: #0f766e; color: #ffffff; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.55rem 1rem; border-radius: 7px; cursor: pointer;">
+                        🖨️ Imprimir Aviso e Modelo
+                    </button>
+                    <button type="button" onclick="fecharModalPrazoExpirado()" style="background: #334155; color: #ffffff; border: none; font-weight: 700; font-size: 0.82rem; padding: 0.55rem 1.05rem; border-radius: 7px; cursor: pointer;">
+                        Entendi, Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- PILHA DE WIDGETS FLUTUANTES (Missão + Simulado ENEM): empilhados, sem sobreposição -->
     <div id="floatingStack">
@@ -14558,23 +14784,167 @@ select, input[type="text"], input[type="password"], textarea {
         };
 
         // =========================================================================
+        // MODO 100% SOMENTE LEITURA (CONGELAMENTO PÓS-MOSTRA — PRAZO EXPIRADO)
+        // Edições encerradas: Vespertino (24/11/2026) e Matutino (02/12/2026).
+        // =========================================================================
+        window.MARGOT_PRAZO_ENCERRADO = true;
+
+        window.MARGOT_SVG_AVISO_PRAZO = [
+            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 860 560' width='860' height='560'>",
+            "<defs>",
+            "<linearGradient id='hdrGrad' x1='0%' y1='0%' x2='100%' y2='100%'>",
+            "<stop offset='0%' stop-color='#7f1d1d'/>",
+            "<stop offset='55%' stop-color='#991b1b'/>",
+            "<stop offset='100%' stop-color='#b91c1c'/>",
+            "</linearGradient>",
+            "<linearGradient id='bgGrad' x1='0%' y1='0%' x2='0%' y2='100%'>",
+            "<stop offset='0%' stop-color='#fef2f2'/>",
+            "<stop offset='100%' stop-color='#f8fafc'/>",
+            "</linearGradient>",
+            "</defs>",
+            "<rect x='0' y='0' width='860' height='560' rx='18' fill='url(#bgGrad)'/>",
+            "<rect x='0' y='0' width='860' height='152' fill='url(#hdrGrad)'/>",
+            "<rect x='0' y='152' width='860' height='5' fill='#f59e0b'/>",
+            "<text x='430' y='36' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='700' fill='#fecaca' letter-spacing='1.2'>EEEM PROF.ª MARGOT TEREZINHA NOAL GIACOMAZZI  •  CANOAS / RS</text>",
+            "<text x='430' y='84' text-anchor='middle' font-family='Georgia, serif' font-size='35' font-weight='700' fill='#ffffff'>PRAZO EXPIRADO</text>",
+            "<text x='430' y='114' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='15.5' font-weight='800' fill='#fde68a' letter-spacing='0.6'>NOVAS AVALIAÇÕES BLOQUEADAS  —  PORTAL 100% SOMENTE LEITURA</text>",
+            "<rect x='65' y='132' width='730' height='36' rx='18' fill='#ffffff' stroke='#dc2626' stroke-width='2'/>",
+            "<text x='430' y='155' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='14' font-weight='800' fill='#991b1b'>1ª Mostra de Sociologia (2026)  •  Vespertino: 24/11/2026  |  Matutino: 02/12/2026</text>",
+            "<rect x='34' y='182' width='792' height='318' rx='14' fill='#ffffff' stroke='#fecaca' stroke-width='2'/>",
+            "<text x='430' y='214' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='15.5' font-weight='600' fill='#1e293b'>O período oficial de registro de avaliações da 1ª Mostra de Sociologia foi encerrado.</text>",
+            "<text x='430' y='239' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='15.5' font-weight='600' fill='#1e293b'>Este portal encontra-se em modo 100% somente leitura: não é mais possível inserir,</text>",
+            "<text x='430' y='264' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='15.5' font-weight='600' fill='#1e293b'>registrar ou alterar avaliações e respostas pelo site.</text>",
+            "<rect x='58' y='284' width='744' height='178' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='1.8'/>",
+            "<rect x='58' y='284' width='9' height='178' rx='4' fill='#dc2626'/>",
+            "<text x='86' y='314' font-family='Segoe UI, Arial, sans-serif' font-size='15.5' font-weight='800' fill='#991b1b'>ATENDIMENTO A CASOS ESPECIAIS — REGRA OBRIGATÓRIA</text>",
+            "<text x='86' y='344' font-family='Segoe UI, Arial, sans-serif' font-size='14.5' font-weight='600' fill='#1e293b'>Casos excepcionais deverão ser discutidos exclusivamente com a Equipe Pedagógica.</text>",
+            "<text x='86' y='372' font-family='Segoe UI, Arial, sans-serif' font-size='14.5' font-weight='800' fill='#7f1d1d'>Não obstante, SOMENTE serão consideradas para análise (deferimento ou</text>",
+            "<text x='86' y='395' font-family='Segoe UI, Arial, sans-serif' font-size='14.5' font-weight='800' fill='#7f1d1d'>indeferimento) as solicitações acompanhadas de REQUERIMENTO MANUSCRITO</text>",
+            "<text x='86' y='418' font-family='Segoe UI, Arial, sans-serif' font-size='14.5' font-weight='800' fill='#7f1d1d'>(escrito à mão e entregue presencialmente na escola).</text>",
+            "<text x='86' y='446' font-family='Segoe UI, Arial, sans-serif' font-size='13.5' font-style='italic' font-weight='600' fill='#9a3412'>Pedidos apenas verbais ou enviados por mensagem digital não serão considerados.</text>",
+            "<text x='430' y='487' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='13.5' font-weight='800' fill='#1e3a8a'>Consulte logo abaixo o Modelo Obrigatório de Solicitação Manuscrita</text>",
+            "<rect x='0' y='516' width='860' height='44' fill='#0f172a'/>",
+            "<text x='430' y='543' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='13' font-weight='600' fill='#e2e8f0'>1ª Mostra de Sociologia  •  Organização: Prof. Dr. Rafael Bennertz  •  EEEM Prof.ª Margot Giacomazzi</text>",
+            "</svg>"
+        ].join("");
+
+        window.obterDataUriImagemAvisoPrazo = function() {
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.MARGOT_SVG_AVISO_PRAZO);
+        };
+
+        window.aplicarImagemAvisoPrazoExpirado = function() {
+            const uri = window.obterDataUriImagemAvisoPrazo();
+            document.querySelectorAll(".img-aviso-prazo-expirado").forEach(img => {
+                if (img && img.getAttribute("src") !== uri) {
+                    img.setAttribute("src", uri);
+                }
+            });
+        };
+
+        window.abrirModalPrazoExpirado = function() {
+            window.aplicarImagemAvisoPrazoExpirado();
+            const modal = document.getElementById("modalPrazoExpirado");
+            if (modal) {
+                modal.style.display = "flex";
+                const body = document.getElementById("modalPrazoExpiradoBody");
+                if (body) body.scrollTop = 0;
+            } else {
+                mostrarNotificacao("🔒 Prazo expirado! Novas avaliações estão bloqueadas. Casos especiais devem ser encaminhados à Equipe Pedagógica mediante solicitação manuscrita.", "aviso");
+            }
+        };
+
+        window.fecharModalPrazoExpirado = function() {
+            const modal = document.getElementById("modalPrazoExpirado");
+            if (modal) modal.style.display = "none";
+        };
+
+        window.copiarModeloSolicitacaoManuscrita = function() {
+            const pre = document.getElementById("textoModeloSolicitacaoManuscrita");
+            const texto = pre ? pre.textContent.trim() : "";
+            if (!texto) return;
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                navigator.clipboard.writeText(texto).then(() => {
+                    mostrarNotificacao("📋 Modelo copiado! Lembre-se: a entrega à Equipe Pedagógica deve ser feita MANUSCRITA (escrita à mão).", "sucesso");
+                }).catch(() => {
+                    mostrarNotificacao("⚠️ Selecione e copie o texto diretamente na caixa do modelo.", "aviso");
+                });
+            } else {
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = texto;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    mostrarNotificacao("📋 Modelo copiado! Lembre-se: a entrega à Equipe Pedagógica deve ser feita MANUSCRITA (escrita à mão).", "sucesso");
+                } catch (e) {
+                    mostrarNotificacao("⚠️ Selecione e copie o texto diretamente na caixa do modelo.", "aviso");
+                }
+            }
+        };
+
+        window.imprimirModeloSolicitacaoManuscrita = function() {
+            const pre = document.getElementById("textoModeloSolicitacaoManuscrita");
+            const texto = pre ? pre.textContent.trim() : "";
+            const imgUri = window.obterDataUriImagemAvisoPrazo();
+            const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const win = window.open("", "_blank", "width=900,height=780");
+            if (!win) {
+                mostrarNotificacao("⚠️ Pop-up de impressão bloqueado pelo navegador. Libere pop-ups ou copie o texto do modelo.", "aviso");
+                return;
+            }
+            win.document.write(
+                "<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'>" +
+                "<title>Modelo de Solicitação Manuscrita — 1ª Mostra de Sociologia 2026</title>" +
+                "<style>" +
+                "@page { size: A4 portrait; margin: 14mm; }" +
+                "body { font-family: Georgia, 'Times New Roman', serif; color: #0f172a; margin: 0; padding: 12px; }" +
+                ".poster { width: 100%; max-width: 680px; display: block; margin: 0 auto 14px auto; border: 1px solid #cbd5e1; border-radius: 8px; }" +
+                ".aviso { background: #fffbeb; border-left: 4px solid #d97706; padding: 8px 12px; font-family: Arial, sans-serif; font-size: 11.5px; color: #92400e; margin-bottom: 12px; }" +
+                "pre { white-space: pre-wrap; font-family: Georgia, 'Times New Roman', serif; font-size: 12.2px; line-height: 1.62; border: 1px dashed #64748b; padding: 14px 16px; border-radius: 6px; margin: 0; }" +
+                "</style></head><body>" +
+                "<img class='poster' src='" + imgUri + "' alt='Aviso de Prazo Expirado'/>" +
+                "<div class='aviso'><strong>ATENÇÃO:</strong> Este documento serve apenas como referência visual. Conforme regra da 1ª Mostra de Sociologia (Edições: Vespertino — 24/11/2026 e Matutino — 02/12/2026), a solicitação entregue à Equipe Pedagógica deve ser <strong>MANUSCRITA (escrita à mão)</strong>.</div>" +
+                "<pre>" + esc(texto) + "</pre>" +
+                "<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>" +
+                "</body></html>"
+            );
+            win.document.close();
+        };
+
+        window.aplicarImagemAvisoPrazoExpirado();
+        document.addEventListener("DOMContentLoaded", function() {
+            window.aplicarImagemAvisoPrazoExpirado();
+        });
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById("modalPrazoExpirado");
+                if (modal && modal.style.display === "flex") {
+                    window.fecharModalPrazoExpirado();
+                }
+            }
+        });
+
+        // =========================================================================
         // CONTROLE DE CICLO DE DADOS (TRANSIÇÃO ENTRE PRÉ-TESTE E MOSTRA OFICIAL 24/11/2026)
         // =========================================================================
-        // A Mostra ocorrerá durante o período da MANHÃ e da TARDE do dia 24/11/2026.
+        // A Mostra ocorreu nas edições Vespertino (24/11/2026) e Matutino (02/12/2026).
         // O sistema diferencia automaticamente o ciclo de 'pre-teste' do ciclo oficial '2026-11-24-mostra-oficial'.
-        // No dia 24/11/2026 (ou quando ativado), todos os navegadores zeram os dados de teste locais automaticamente.
-        // A coleção 'usuarios' do Firestore É PRESERVADA para que ninguém precise se recadastrar.
+        // Em modo somente leitura (MARGOT_PRAZO_ENCERRADO), nenhum dado local é apagado automaticamente.
         (function definirCicloMostra() {
             const hoje = new Date();
             const ano = hoje.getFullYear();
             const mes = hoje.getMonth() + 1; // 1-12
             const dia = hoje.getDate();
-            // Ativação automática no dia 24/11/2026 ou posterior
-            const ehDiaOficial = (ano === 2026 && mes === 11 && dia >= 24) || (ano > 2026);
+            // Ativação automática no dia 24/11/2026 ou posterior (inclui dezembro/2026 e anos seguintes)
+            const ehDiaOficial = (ano === 2026 && (mes > 11 || (mes === 11 && dia >= 24))) || (ano > 2026);
             window.MARGOT_CICLO_MOSTRA_ID = ehDiaOficial ? "2026-11-24-mostra-oficial" : "2026-pre-teste-v1";
         })();
 
         (function verificarCicloDadosLocais() {
+            if (window.MARGOT_PRAZO_ENCERRADO) return;
             try {
                 const cicloSalvo = localStorage.getItem("margot_ciclo_ativo");
                 if (cicloSalvo && cicloSalvo !== window.MARGOT_CICLO_MOSTRA_ID) {
@@ -14588,6 +14958,10 @@ select, input[type="text"], input[type="password"], textarea {
         })();
 
         window.limparDadosLocaisTeste = function () {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                mostrarNotificacao("🔒 Portal em modo 100% somente leitura: a limpeza de dados locais está desabilitada para preservar o arquivo histórico da Mostra.", "aviso");
+                return;
+            }
             if (!confirm("Deseja limpar todas as avaliações e respostas de teste armazenadas localmente NESTE navegador? (Registros já gravados na nuvem do Firebase devem ser apagados no Firebase Console.)")) {
                 return;
             }
@@ -14693,6 +15067,7 @@ select, input[type="text"], input[type="password"], textarea {
         };
 
         window.sincronizarAvaliacaoDiscenteNuvem = async function(registro, dadosFirestore) {
+            if (window.MARGOT_PRAZO_ENCERRADO) return;
             if (!fbDb || !registro || !dadosFirestore) return;
             try {
                 const fbUser = (fbAuth && fbAuth.currentUser) ? fbAuth.currentUser : await window.garantirSessaoAnonimaFirestore();
@@ -14718,6 +15093,7 @@ select, input[type="text"], input[type="password"], textarea {
         };
 
         window.sincronizarSimuladoEnemNuvem = async function(estObj) {
+            if (window.MARGOT_PRAZO_ENCERRADO) return;
             if (!fbDb || !estObj) return;
             try {
                 const fbUser = (fbAuth && fbAuth.currentUser) ? fbAuth.currentUser : await window.garantirSessaoAnonimaFirestore();
@@ -15200,6 +15576,7 @@ select, input[type="text"], input[type="password"], textarea {
             try {
                 localStorage.setItem('margot_perfil_user_' + currentUserProfile.uid, JSON.stringify(currentUserProfile));
             } catch (e) {}
+            if (window.MARGOT_PRAZO_ENCERRADO) return;
             if (fbDb && fbAuth && fbAuth.currentUser) {
                 try {
                     const realUid = fbAuth.currentUser.uid;
@@ -15220,6 +15597,99 @@ select, input[type="text"], input[type="password"], textarea {
             }
         }
 
+        // Aliases verificados de grafia + detecção exata da turma avaliada + remapeamento cirúrgico
+        window.MARGOT_ALIASES_NOME = {
+            "yasmin hoffstatter": "yasmin hofstatter de lima",
+            "yasmin hofstatter de lima": "yasmin hofstatter de lima",
+            "jose henrique peixoto barbosal": "jose henrique peixoto barbosa",
+            "arthur do santos candioto": "arthur dos santos candioto",
+            "luis gustavo borges": "luis gustavo borges alves",
+            "vitor vargas": "vitor da rosa vargas",
+            "isabelli correa dos santos": "isabelle correa dos santos",
+            "miguel sebastian cavalheiro": "miguel sebastian cavalheiro de oliveira",
+            "izadora da silva schimitt": "izadora da silva schmitt",
+            "manuela beatriz carvalho": "manoella beatriz carvalho",
+            "sophia ksensco bastos": "sophya ksensco bastos",
+            "matheus bailki menezes": "matheus bailke menezes"
+        };
+
+        window.canonizarNomeEstudanteMargot = function(s) {
+            const n = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+            return window.MARGOT_ALIASES_NOME[n] || n;
+        };
+
+        window.detectarTurmaRealAvaliacaoMargot = function(codTrabalho, turmaAval, listaIndivs) {
+            const cod = String(codTrabalho || "").trim().toUpperCase();
+            const extrairTurma = t => {
+                const m = String(t || "").match(/\b(10[1-8]|20[1-8]|30[1-8])\b/);
+                return m ? m[1] : "";
+            };
+            const extrairTodasTurmas = t => Array.from(new Set(String(t || "").match(/\b(10[1-8]|20[1-8]|30[1-8])\b/g) || []));
+            if (!window._margotRosterPorNomeCache && typeof DADOS_TRABALHOS !== "undefined") {
+                const mapa = {};
+                DADOS_TRABALHOS.forEach(tr => {
+                    (tr.colegas || []).forEach(c => {
+                        const kn = window.canonizarNomeEstudanteMargot(c.nome);
+                        const tm = extrairTurma(c.turmaOrigem || tr.turma);
+                        if (!kn || !tm) return;
+                        mapa[kn] = mapa[kn] || [];
+                        if (!mapa[kn].some(x => x.tm === tm && x.cod === tr.cod)) {
+                            mapa[kn].push({ tm, cod: tr.cod });
+                        }
+                    });
+                });
+                window._margotRosterPorNomeCache = mapa;
+            }
+            const roster = window._margotRosterPorNomeCache || {};
+            const listaNorm = typeof window.normalizarListaIndividuaisAvaliacao === "function"
+                ? window.normalizarListaIndividuaisAvaliacao(cod, turmaAval, listaIndivs || [])
+                : (listaIndivs || []);
+            const votos = {};
+            listaNorm.forEach(item => {
+                if (!item || !item.aluno) return;
+                const kn = window.canonizarNomeEstudanteMargot(item.aluno);
+                const matches = roster[kn] || [];
+                const mesmoCod = matches.filter(x => x.cod === cod);
+                if (mesmoCod.length > 0) {
+                    mesmoCod.forEach(x => { votos[x.tm] = (votos[x.tm] || 0) + 2; });
+                } else {
+                    const turmasUnicas = Array.from(new Set(matches.map(x => x.tm)));
+                    if (turmasUnicas.length === 1) {
+                        votos[turmasUnicas[0]] = (votos[turmasUnicas[0]] || 0) + 1;
+                    }
+                }
+            });
+            const ordenados = Object.entries(votos).sort((a, b) => b[1] - a[1]);
+            if (ordenados.length > 0) return ordenados[0][0];
+            const todas = extrairTodasTurmas(turmaAval);
+            if (todas.length === 1) return todas[0];
+            return "";
+        };
+
+        // Remapeamento cirúrgico de apresentação individual (exclusivo por bancada + turma, sem afetar outros grupos)
+        window.normalizarListaIndividuaisAvaliacao = function(codTrabalho, turmaAval, lista) {
+            if (!Array.isArray(lista) || lista.length === 0) return Array.isArray(lista) ? lista : [];
+            const cod = String(codTrabalho || "").trim().toUpperCase();
+            const digTurma = String(turmaAval || "").replace(/\D/g, "");
+            if (cod !== "TRAB-36" || (digTurma && !digTurma.includes("308"))) {
+                return lista;
+            }
+            const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+            const ehYasminLima = s => {
+                const n = norm(s);
+                const p = n.split(" ");
+                return p.length >= 2 && (p[0] === "yasmin" || p[0] === "yasmim") && (p[p.length - 1] === "lima" || n.includes("hofst") || n.includes("hofft"));
+            };
+            const jaTemYasminLima = lista.some(item => item && ehYasminLima(item.aluno));
+            return lista.map(item => {
+                if (!item || typeof item !== "object") return item;
+                if (!jaTemYasminLima && norm(item.aluno) === "yasmin viana cunha") {
+                    return Object.assign({}, item, { aluno: "Yasmin Hofstatter de Lima" });
+                }
+                return item;
+            });
+        };
+
         async function sincronizarDadosDoFirestorePorPerfil(perfil) {
             if (!fbDb || !perfil || !perfil.uid) return;
             try {
@@ -15236,6 +15706,7 @@ select, input[type="text"], input[type="password"], textarea {
                             if (!jaExiste && cod && avNome) {
                                 const trab = (typeof DADOS_TRABALHOS !== 'undefined') ? DADOS_TRABALHOS.find(t => t.cod === cod) : null;
                                 const dt = d.criadoEm && d.criadoEm.toDate ? d.criadoEm.toDate() : null;
+                                const turmaAvalDisc = d.turmaAvaliada || (trab ? trab.turma : '');
                                 avaliacoesBancaDiscentes.push({
                                     id: doc.id,
                                     dataHora: dt ? (dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR')) : 'Sincronizado (Nuvem)',
@@ -15244,7 +15715,7 @@ select, input[type="text"], input[type="password"], textarea {
                                     avaliadorTurma: d.avaliadorTurma || '',
                                     avaliadorBancadaPropria: d.avaliadorBancadaPropria || '-',
                                     projetoAvaliadoCod: cod,
-                                    projetoAvaliadoTurma: d.turmaAvaliada || (trab ? trab.turma : ''),
+                                    projetoAvaliadoTurma: turmaAvalDisc,
                                     projetoAvaliadoTema: trab ? trab.tema : cod,
                                     projetoAvaliadoOpcao: trab ? trab.opcaoTitulo : '',
                                     eixoNum: trab ? trab.eixoNum : 0,
@@ -15253,7 +15724,7 @@ select, input[type="text"], input[type="password"], textarea {
                                     notaVisual: d.notaVisual != null ? Number(d.notaVisual).toFixed(1) : '-',
                                     notaPerguntas: d.notaPerguntas != null ? Number(d.notaPerguntas).toFixed(1) : '-',
                                     mediaProjeto: d.mediaProjeto != null ? String(d.mediaProjeto) : '-',
-                                    notasIndividuais: Array.isArray(d.notasIndividuais) ? d.notasIndividuais : [],
+                                    notasIndividuais: window.normalizarListaIndividuaisAvaliacao(cod, turmaAvalDisc, Array.isArray(d.notasIndividuais) ? d.notasIndividuais : []),
                                     parecer: d.parecer || ''
                                 });
                                 alterou = true;
@@ -15276,15 +15747,16 @@ select, input[type="text"], input[type="password"], textarea {
                             const jaExiste = avaliacoesBancaDocente.some(a => a.id === doc.id || (a.codTrabalho === cod && a.professor === prof && String(a.mediaTrabalho) === String(d.mediaTrabalho)));
                             if (!jaExiste && cod && prof) {
                                 const dt = d.criadoEm && d.criadoEm.toDate ? d.criadoEm.toDate() : null;
+                                const turmaAvalDoc = d.turma || 'Turma Cadastrada';
                                 avaliacoesBancaDocente.push({
                                     id: doc.id,
                                     professorUid: d.professorUid || '',
                                     codTrabalho: cod,
-                                    turma: d.turma || 'Turma Cadastrada',
+                                    turma: turmaAvalDoc,
                                     professor: prof,
                                     notaPerguntas: d.notaPerguntas != null ? Number(d.notaPerguntas).toFixed(1) : '-',
                                     mediaTrabalho: d.mediaTrabalho != null ? String(d.mediaTrabalho) : '-',
-                                    indivs: Array.isArray(d.indivs) ? d.indivs : [],
+                                    indivs: window.normalizarListaIndividuaisAvaliacao(cod, turmaAvalDoc, Array.isArray(d.indivs) ? d.indivs : []),
                                     parecer: d.parecer || '',
                                     data: dt ? (dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR')) : 'Sincronizado (Nuvem)'
                                 });
@@ -15488,7 +15960,11 @@ select, input[type="text"], input[type="password"], textarea {
 
             atualizarNavbarUsuario(nome, 'Estudante (' + turma + ')');
             if (!silencioso) {
-                mostrarNotificacao(`✅ Bem-vindo(a), ${nome} (${turma})! Avaliação de bancadas, Lista das Apresentações e Simulado ENEM liberados.`, "sucesso");
+                if (window.MARGOT_PRAZO_ENCERRADO) {
+                    mostrarNotificacao(`🔒 Modo somente leitura ativo: olá, ${nome} (${turma})! Você pode consultar suas avaliações já registradas, o catálogo e emitir seu certificado.`, "aviso");
+                } else {
+                    mostrarNotificacao(`✅ Bem-vindo(a), ${nome} (${turma})! Avaliação de bancadas, Lista das Apresentações e Simulado ENEM liberados.`, "sucesso");
+                }
             }
         }
 
@@ -15552,7 +16028,11 @@ select, input[type="text"], input[type="password"], textarea {
             if (typeof window.atualizarAssinaturaAntiColaEnem === 'function') window.atualizarAssinaturaAntiColaEnem();
 
             atualizarNavbarUsuario(nome, 'Docente • ' + disciplina);
-            mostrarNotificacao(`🎓 Bem-vindo(a), Prof. ${nome} (${disciplina})! Acesso total a todas as seções do portal liberado.`, "sucesso");
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                mostrarNotificacao(`🔒 Modo somente leitura ativo — Bem-vindo(a), Prof. ${nome} (${disciplina})! Auditoria, exportação de planilhas, relatório e certificados liberados.`, "sucesso");
+            } else {
+                mostrarNotificacao(`🎓 Bem-vindo(a), Prof. ${nome} (${disciplina})! Acesso total a todas as seções do portal liberado.`, "sucesso");
+            }
         }
 
         function atualizarNavbarUsuario(nome, papelTexto) {
@@ -19984,7 +20464,7 @@ select, input[type="text"], input[type="password"], textarea {
         "turmaOrigem": "308"
       },
       {
-        "nome": "Yasmin Viana Cunha",
+        "nome": "Yasmin Hofstatter de Lima",
         "papel": "",
         "turmaOrigem": "308"
       },
@@ -20963,6 +21443,13 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                 const salvo = localStorage.getItem("margot_avaliacoes_discentes");
                 if (salvo) {
                     avaliacoesBancaDiscentes = JSON.parse(salvo);
+                    if (typeof window.normalizarListaIndividuaisAvaliacao === "function") {
+                        avaliacoesBancaDiscentes.forEach(av => {
+                            if (av && Array.isArray(av.notasIndividuais)) {
+                                av.notasIndividuais = window.normalizarListaIndividuaisAvaliacao(av.projetoAvaliadoCod, av.projetoAvaliadoTurma, av.notasIndividuais);
+                            }
+                        });
+                    }
                 }
             } catch (e) {
                 console.warn("Erro ao carregar avaliações discentes:", e);
@@ -21051,6 +21538,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         window.alternarAbaMissao = alternarAbaMissao;
 
         function ativarModoTesteEstudante() {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             const selTurma = document.getElementById('discAvaliadorTurma');
             const selNome = document.getElementById('discAvaliadorNomeSelect');
             if (selTurma) {
@@ -21467,6 +21958,12 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         function carregarIntegrantesDiscente(turmaEscolhida) {
             const sel = document.getElementById("discSelectTrabalho");
             const campos = document.getElementById("discCamposAvaliacao");
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (sel) sel.value = "";
+                if (campos) campos.style.display = "none";
+                abrirModalPrazoExpirado();
+                return;
+            }
             const container = document.getElementById("discIntegrantesContainer");
             const infoEixo = document.getElementById("discInfoEixo");
             const infoTema = document.getElementById("discInfoTema");
@@ -21691,6 +22188,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         window.adicionarFichaExtraAvaliacao = adicionarFichaExtraAvaliacao;
 
         function salvarAvaliacaoBancaDiscente() {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             const selTurma = document.getElementById("discAvaliadorTurma");
             const selNome = document.getElementById("discAvaliadorNomeSelect");
             const selTrabalho = document.getElementById("discSelectTrabalho");
@@ -21889,6 +22390,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         }
 
         function iniciarAvaliacaoDiscente(codTrabalho, turmaAlvo) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             if (typeof window.isUsuarioInstitucionalLogado === "function" && !window.isUsuarioInstitucionalLogado()) {
                 mostrarNotificacao("🎓 Informe sua Turma e seu Nome Completo para avaliar bancadas (sem precisar de e-mail).", "aviso");
                 if (typeof window.abrirIdentificacaoEstudanteSemGoogle === "function") {
@@ -22681,38 +23186,57 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         // 2. Relatório Pedagógico da Atividade (.DOC / Word e PDF)
         // =========================================================================
         function exportarPlanilhaConsolidadaCompletaCSV() {
-            const normNome = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-            const nomesBatem = (nomeA, nomeB) => {
+            const normNome = s => window.canonizarNomeEstudanteMargot(s);
+            const extrairCodTurma = t => {
+                const m = String(t || "").match(/\b(10[1-8]|20[1-8]|30[1-8])\b/);
+                return m ? m[1] : "";
+            };
+            const nomesBatem = (nomeA, nomeB, turmaA, turmaB) => {
                 const a = normNome(nomeA);
                 const b = normNome(nomeB);
                 if (!a || !b) return false;
                 if (a === b) return true;
+                const ta = extrairCodTurma(turmaA);
+                const tb = extrairCodTurma(turmaB);
+                if (ta && tb && ta !== tb) return false;
                 const pa = a.split(/\s+/);
                 const pb = b.split(/\s+/);
                 return pa.length >= 2 && pb.length >= 2 && pa[0] === pb[0] && pa[pa.length - 1] === pb[pb.length - 1];
             };
-            const extrairDigitosTurma = t => String(t || "").replace(/\D/g, "");
 
-            // 1. Base de apresentadores cadastrados nas 40 bancadas
-            const listaFinal = obterTodosEstudantesMargot().map(a => ({
-                turma: a.turma || "-",
-                nome: a.nome,
-                uid: "",
-                apresentando: true,
-                meuTrabalhoCod: a.meuTrabalhoCod || "-",
-                meuTrabalhoTema: a.meuTrabalhoTema || "-"
-            }));
+            // 1. Base de apresentadores cadastrados nas 40 bancadas (deduplicada por turma + nome normalizado)
+            const listaFinal = [];
+            const vistosBase = new Set();
+            obterTodosEstudantesMargot().forEach(a => {
+                const ct = extrairCodTurma(a.turma);
+                const chave = ct + "|" + normNome(a.nome);
+                if (vistosBase.has(chave)) return;
+                vistosBase.add(chave);
+                listaFinal.push({
+                    turma: a.turma || "-",
+                    turmaCod: ct,
+                    nome: a.nome,
+                    uid: "",
+                    apresentando: true,
+                    meuTrabalhoCod: a.meuTrabalhoCod || "-",
+                    meuTrabalhoTema: a.meuTrabalhoTema || "-"
+                });
+            });
 
-            // 2. Acrescenta estudantes ativos no sistema que NÃO estão apresentando (Firestore usuarios / avaliacoes_discentes / sessão ativa)
+            // 2. Acrescenta estudantes ativos no sistema que NÃO estão apresentando (sem duplicar quem trocou o seletor de turma)
             const adicionarSeNaoExiste = (nome, turma, uid) => {
                 if (!nome || !nome.trim()) return;
-                const existente = listaFinal.find(item => nomesBatem(item.nome, nome));
+                const kn = normNome(nome);
+                const ct = extrairCodTurma(turma);
+                const existente = listaFinal.find(item => normNome(item.nome) === kn)
+                    || listaFinal.find(item => nomesBatem(item.nome, nome, item.turmaCod, ct));
                 if (existente) {
                     if (uid && !existente.uid) existente.uid = uid;
                     return;
                 }
                 listaFinal.push({
                     turma: turma || "Não informada",
+                    turmaCod: ct,
                     nome: nome.trim(),
                     uid: uid || "",
                     apresentando: false,
@@ -22743,7 +23267,7 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
             let csv = "Turma;Estudante_Nome;Situacao_Apresentacao;Bancada_Origem_Cod;Bancada_Origem_Tema;Nota_1_Trabalho_Grupo;Nota_2_Apresentacao_Ponderada;Media_Desempenho_Oral;Fator_Presenca_Bancada;Fator_Aplicado_Meta_50;Qtd_Avaliacoes_Apresentando;Total_Avaliacoes_Grupo;Qtd_Registros_Avaliando_Colegas;Qtd_Registros_Ausente_Mostra;Nota_3_Simulado_ENEM;Media_Trabalho_Docente;Media_Trabalho_Discente;Qtd_Trabalhos_Avaliados_pelo_Aluno;Meta_8_Avaliacoes_Atingida;Acertos_ENEM;Tentativas_ENEM;Precisao_ENEM;Selo_ENEM\n";
 
             listaFinal.forEach(aluno => {
-                const codTurmaAluno = extrairDigitosTurma(aluno.turma);
+                const codTurmaAluno = aluno.turmaCod || extrairCodTurma(aluno.turma);
                 let nota1Trabalho = "0.0";
                 let nota2Apresentacao = "0.0";
                 let mediaDesempenhoOralStr = "-";
@@ -22757,13 +23281,16 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                 let qtdAusenteMostra = 0;
 
                 if (aluno.apresentando && aluno.meuTrabalhoCod && aluno.meuTrabalhoCod !== "-") {
-                    const turmaCompativel = turmaAval => {
-                        const d = extrairDigitosTurma(turmaAval);
-                        return !d || !codTurmaAluno || d.includes(codTurmaAluno) || codTurmaAluno.includes(d);
-                    };
-
-                    const avalsDocGrupo = avaliacoesBancaDocente.filter(ad => ad.codTrabalho === aluno.meuTrabalhoCod && turmaCompativel(ad.turma));
-                    const avalsDiscGrupo = avaliacoesBancaDiscentes.filter(ad => ad.projetoAvaliadoCod === aluno.meuTrabalhoCod && turmaCompativel(ad.projetoAvaliadoTurma));
+                    const avalsDocGrupo = avaliacoesBancaDocente.filter(ad => {
+                        if (ad.codTrabalho !== aluno.meuTrabalhoCod) return false;
+                        const tmReal = window.detectarTurmaRealAvaliacaoMargot(ad.codTrabalho, ad.turma, ad.indivs || []);
+                        return Boolean(tmReal && codTurmaAluno && tmReal === codTurmaAluno);
+                    });
+                    const avalsDiscGrupo = avaliacoesBancaDiscentes.filter(ad => {
+                        if (ad.projetoAvaliadoCod !== aluno.meuTrabalhoCod) return false;
+                        const tmReal = window.detectarTurmaRealAvaliacaoMargot(ad.projetoAvaliadoCod, ad.projetoAvaliadoTurma, ad.notasIndividuais || []);
+                        return Boolean(tmReal && codTurmaAluno && tmReal === codTurmaAluno);
+                    });
                     totalAvalsGrupo = avalsDocGrupo.length + avalsDiscGrupo.length;
 
                     // Nota 1: Nota do Trabalho (igual para todo o grupo)
@@ -22788,7 +23315,11 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                     // Nota 2: Nota da Apresentação ponderada pela razão (Qtd_Avaliacoes_Apresentando / Total_Avaliacoes_Grupo)
                     let somaApresentacao = 0;
                     avalsDocGrupo.forEach(av => {
-                        const match = (av.indivs || []).find(i => nomesBatem(i.aluno, aluno.nome));
+                        const listaIndivDoc = typeof window.normalizarListaIndividuaisAvaliacao === "function"
+                            ? window.normalizarListaIndividuaisAvaliacao(av.codTrabalho, av.turma, av.indivs || [])
+                            : (av.indivs || []);
+                        const match = listaIndivDoc.find(i => normNome(i.aluno) === normNome(aluno.nome))
+                            || listaIndivDoc.find(i => nomesBatem(i.aluno, aluno.nome, codTurmaAluno, codTurmaAluno));
                         if (!match) return;
                         if (match.ausenteMostra || String(match.mediaIndiv || "").toLowerCase().includes("ausente")) {
                             qtdAusenteMostra++;
@@ -22803,7 +23334,11 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                         }
                     });
                     avalsDiscGrupo.forEach(av => {
-                        const match = (av.notasIndividuais || []).find(i => nomesBatem(i.aluno, aluno.nome));
+                        const listaIndivDisc = typeof window.normalizarListaIndividuaisAvaliacao === "function"
+                            ? window.normalizarListaIndividuaisAvaliacao(av.projetoAvaliadoCod, av.projetoAvaliadoTurma, av.notasIndividuais || [])
+                            : (av.notasIndividuais || []);
+                        const match = listaIndivDisc.find(i => normNome(i.aluno) === normNome(aluno.nome))
+                            || listaIndivDisc.find(i => nomesBatem(i.aluno, aluno.nome, codTurmaAluno, codTurmaAluno));
                         if (!match) return;
                         if (match.ausenteMostra || String(match.media || "").toLowerCase().includes("ausente")) {
                             qtdAusenteMostra++;
@@ -22841,12 +23376,17 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                     }
                 }
 
-                // Avaliações feitas por este estudante (mesmo que não esteja apresentando)
-                const avalsFeitas = avaliacoesBancaDiscentes.filter(ad => nomesBatem(ad.avaliadorNome, aluno.nome));
+                // Avaliações feitas por este estudante (sem colisão entre homônimos de turmas diferentes)
+                const knAluno = normNome(aluno.nome);
+                const avalsFeitas = avaliacoesBancaDiscentes.filter(ad => {
+                    const knAv = normNome(ad.avaliadorNome);
+                    if (knAv === knAluno) return true;
+                    return nomesBatem(ad.avaliadorNome, aluno.nome, ad.avaliadorTurma, codTurmaAluno);
+                });
                 const totalFeitas = avalsFeitas.length;
                 const metaAtingida = totalFeitas >= 8 ? "SIM" : "NAO";
 
-                // Nota 3: Nota referente às Questões do ENEM (regular para apresentadores e não apresentadores)
+                // Nota 3: Nota referente às Questões do ENEM (sem colisão de homônimos entre turmas)
                 let acertos = "-";
                 let tentativas = "-";
                 let precisao = "-";
@@ -22855,7 +23395,9 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
 
                 let regSim = aluno.uid ? simCache[aluno.uid] : null;
                 if (!regSim) {
-                    const userMatch = Object.values(usuariosCache).find(u => u && nomesBatem(u.nome, aluno.nome));
+                    const userMatch = Object.values(usuariosCache).find(u => u && normNome(u.nome) === knAluno && (!codTurmaAluno || !extrairCodTurma(u.turma) || extrairCodTurma(u.turma) === codTurmaAluno))
+                        || Object.values(usuariosCache).find(u => u && normNome(u.nome) === knAluno)
+                        || Object.values(usuariosCache).find(u => u && nomesBatem(u.nome, aluno.nome, u.turma, codTurmaAluno));
                     if (userMatch && simCache[userMatch.uid]) {
                         regSim = simCache[userMatch.uid];
                     }
@@ -22871,7 +23413,8 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                     seloEnem = regSim.selo || "Em Andamento";
                 } else {
                     const nomeAtivoLocal = document.getElementById("gameStudentName")?.value.trim() || (window.usuarioGoogleLogado ? window.usuarioGoogleLogado.nome : "");
-                    if (nomeAtivoLocal && nomesBatem(nomeAtivoLocal, aluno.nome)) {
+                    const turmaAtivaLocal = window.usuarioGoogleLogado ? window.usuarioGoogleLogado.turma : "";
+                    if (nomeAtivoLocal && nomesBatem(nomeAtivoLocal, aluno.nome, turmaAtivaLocal, codTurmaAluno)) {
                         const questoes = Object.values(estadoQuestoes);
                         if (questoes.length > 0) {
                             const ac = questoes.filter(q => q.acertou).length;
@@ -22922,6 +23465,511 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
             document.body.removeChild(link);
             mostrarNotificacao("📥 Planilha consolidada com as 3 notas (Trabalho, Apresentação proporcional e ENEM) exportada com sucesso!", "sucesso");
         }
+
+        // =========================================================================
+        // 3. BOLETIM OFICIAL DE PRESENÇA E NOTAS POR TURMA + BNCC POR ÁREA (PDF)
+        //    Layout espelhado de Lista_de_Presenca_Mostra_Sociologia_2026_Tarde.pdf
+        //    com maior espaçamento entre caracteres e linhas + 4 áreas da BNCC.
+        // =========================================================================
+        window.MARGOT_DESCRICOES_BNCC_AREAS = [
+            {
+                sigla: "CHSA",
+                area: "Ciências Humanas e Sociais Aplicadas",
+                disciplinas: "Sociologia, Filosofia, História e Geografia",
+                cor: "#1e3a8a",
+                bg: "#eff6ff",
+                resumo: "1ª Mostra de Sociologia (24/11 e 02/12/2026): pesquisa interdisciplinar em equipe com caixa-exposição autoral sobre desigualdades e território em Canoas/RS, defesa oral em banca, avaliação por pares com parecer crítico e questões ENEM. BNCC: EM13CHS101 e EM13CHS606.",
+                habilidades: [
+                    { cod: "EM13CHS101", desc: "Identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, com vistas à compreensão de ideias filosóficas e de processos e eventos históricos, geográficos, políticos, econômicos, sociais, ambientais e culturais." },
+                    { cod: "EM13CHS606", desc: "Analisar as características socioeconômicas da sociedade brasileira – com base na análise de documentos (dados, tabelas, mapas etc.) de diferentes fontes – e propor medidas para enfrentar os problemas identificados e construir uma sociedade mais próspera, justa e inclusiva, que valorize o protagonismo de seus cidadãos e promova o autoconhecimento, a autoestima, a autoconfiança e a empatia." }
+                ]
+            },
+            {
+                sigla: "LGG",
+                area: "Linguagens e suas Tecnologias",
+                disciplinas: "Língua Portuguesa, Literatura, Arte, Ed. Física e Línguas Estrangeiras",
+                cor: "#7c2d12",
+                bg: "#fff7ed",
+                resumo: "1ª Mostra de Sociologia (24/11 e 02/12/2026): produção multimodal em equipe (caixa-exposição visual e síntese manuscrita), exposição oral argumentativa, escrita de pareceres críticos na avaliação por pares e leitura interpretativa de questões ENEM. BNCC: EM13LGG103 e EM13LGG301.",
+                habilidades: [
+                    { cod: "EM13LGG103", desc: "Analisar o funcionamento das linguagens, para interpretar e produzir criticamente discursos em textos de diversas semioses (visuais, verbais, sonoras, gestuais)." },
+                    { cod: "EM13LGG301", desc: "Participar de processos de produção individual e colaborativa em diferentes linguagens (artísticas, corporais e verbais), levando em conta suas formas e seus funcionamentos, para produzir sentidos em diferentes contextos." }
+                ]
+            },
+            {
+                sigla: "MAT",
+                area: "Matemática e suas Tecnologias",
+                disciplinas: "Matemática",
+                cor: "#065f46",
+                bg: "#ecfdf5",
+                resumo: "1ª Mostra de Sociologia (24/11 e 02/12/2026): leitura e interpretação crítica de dados estatísticos, gráficos e tabelas do IBGE e do diagnóstico escolar (N=775), apresentação oral fundamentada em indicadores quantitativos e avaliação por rubricas. BNCC: EM13MAT102 e EM13MAT406.",
+                habilidades: [
+                    { cod: "EM13MAT102", desc: "Analisar tabelas, gráficos e amostras de pesquisas estatísticas apresentadas em relatórios divulgados por diferentes meios de comunicação, identificando, quando for o caso, inadequações que possam induzir a erros de interpretação, como escalas e amostras não apropriadas." },
+                    { cod: "EM13MAT406", desc: "Construir e interpretar tabelas e gráficos de frequências com base em dados obtidos em pesquisas por amostras estatísticas, incluindo ou não o uso de softwares que inter-relacionem estatística, geometria e álgebra." }
+                ]
+            },
+            {
+                sigla: "CNT",
+                area: "Ciências da Natureza e suas Tecnologias",
+                disciplinas: "Biologia, Física e Química",
+                cor: "#5b21b6",
+                bg: "#f5f3ff",
+                resumo: "1ª Mostra de Sociologia (24/11 e 02/12/2026): investigação interdisciplinar com base científica envolvendo dados empíricos sobre clima, energia, saúde, biodiversidade e impactos socioambientais em Canoas/RS, defesa oral e avaliação por pares. BNCC: EM13CNT301 e EM13CNT303.",
+                habilidades: [
+                    { cod: "EM13CNT301", desc: "Construir questões, elaborar hipóteses, previsões e estimativas, empregar instrumentos de medição e representar e interpretar modelos explicativos, dados e/ou resultados experimentais para construir, avaliar e justificar conclusões no enfrentamento de situações-problema sob uma perspectiva científica." },
+                    { cod: "EM13CNT303", desc: "Interpretar textos de divulgação científica que tratem de temáticas das Ciências da Natureza, disponíveis em diferentes mídias, considerando a apresentação dos dados, tanto na forma de textos como em equações, gráficos e/ou tabelas, a consistência dos argumentos e a coerência das conclusões, visando construir estratégias de seleção de fontes confiáveis de informações." }
+                ]
+            }
+        ];
+
+        window.gerarBoletimNotasPorTurmaPDF = async function(modo) {
+            modo = modo || "notas";
+            if (typeof sincronizarDadosDoFirestorePorPerfil === "function" && window.usuarioGoogleLogado) {
+                mostrarNotificacao("🔄 Sincronizando avaliações mais recentes da nuvem antes de montar o PDF...", "aviso");
+                try { await sincronizarDadosDoFirestorePorPerfil(window.usuarioGoogleLogado); } catch (e) {}
+            }
+
+            const filtroTurno = document.getElementById("selectFiltroTurnoPDF")?.value || "todas";
+            const baseAlunos = document.getElementById("selectBaseAlunosPDF")?.value || "presentes";
+            const quebrarPorTurma = Boolean(document.getElementById("chkQuebraPaginaTurmaPDF")?.checked);
+
+            const norm = s => window.canonizarNomeEstudanteMargot(s);
+            const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            const codTurma = t => {
+                const m = String(t || "").match(/\b(10[1-8]|20[1-8]|30[1-8])\b/);
+                return m ? m[1] : "";
+            };
+            const serieOf = ct => {
+                if (ct.startsWith("1")) return "1º Ano do Ensino Médio";
+                if (ct.startsWith("2")) return "2º Ano do Ensino Médio";
+                if (ct.startsWith("3")) return "3º Ano do Ensino Médio";
+                return "Outras / Não Informada";
+            };
+            const fmtNota = v => (v !== null && v !== undefined && !isNaN(v)) ? Number(v).toFixed(1).replace(".", ",") : "—";
+            const nomesBatem = (a, b, tA, tB) => {
+                const na = norm(a), nb = norm(b);
+                if (!na || !nb) return false;
+                if (na === nb) return true;
+                const ca = codTurma(tA), cb = codTurma(tB);
+                if (ca && cb && ca !== cb) return false;
+                const pa = na.split(" "), pb = nb.split(" ");
+                return pa.length >= 2 && pb.length >= 2 && pa[0] === pb[0] && pa[pa.length - 1] === pb[pb.length - 1];
+            };
+
+            const TURMAS_TARDE = new Set(["104", "105", "106", "107", "108", "205", "206", "207", "208", "306", "307", "308"]);
+            const TURMAS_MANHA = new Set(["101", "102", "103", "201", "202", "203", "204", "301", "302", "303", "304", "305"]);
+            const passaFiltroTurma = ct => {
+                if (filtroTurno === "todas") return true;
+                if (filtroTurno === "tarde") return TURMAS_TARDE.has(ct);
+                if (filtroTurno === "manha") return TURMAS_MANHA.has(ct);
+                return ct === filtroTurno;
+            };
+
+            // 1. Constrói base completa de estudantes (deduplicada na turma oficial)
+            const listaBase = [];
+            const vistosBase = new Set();
+            obterTodosEstudantesMargot().forEach(a => {
+                const ct = codTurma(a.turma);
+                const chave = ct + "|" + norm(a.nome);
+                if (vistosBase.has(chave)) return;
+                vistosBase.add(chave);
+                listaBase.push({
+                    turmaCod: ct,
+                    turmaRaw: a.turma || "-",
+                    nome: a.nome,
+                    uid: "",
+                    apresentando: true,
+                    meuTrabalhoCod: a.meuTrabalhoCod || "-",
+                    meuTrabalhoTema: a.opcaoTitulo || a.meuTrabalhoTema || "-"
+                });
+            });
+
+            const addAtivo = (nome, turma, uid) => {
+                if (!nome || !nome.trim()) return;
+                const kn = norm(nome);
+                const ct = codTurma(turma);
+                const ex = listaBase.find(item => norm(item.nome) === kn)
+                    || listaBase.find(item => nomesBatem(item.nome, nome, item.turmaCod, ct));
+                if (ex) {
+                    if (uid && !ex.uid) ex.uid = uid;
+                    return;
+                }
+                listaBase.push({
+                    turmaCod: ct || "N/I",
+                    turmaRaw: turma || "Não informada",
+                    nome: nome.trim(),
+                    uid: uid || "",
+                    apresentando: false,
+                    meuTrabalhoCod: "SEM-APRESENTACAO",
+                    meuTrabalhoTema: "Avaliador(a) sem apresentação vinculada no cadastro"
+                });
+            };
+            const usuariosCache = window.usuariosFirestoreCache || {};
+            Object.values(usuariosCache).forEach(u => { if (u && u.papel === "estudante") addAtivo(u.nome, u.turma, u.uid); });
+            avaliacoesBancaDiscentes.forEach(av => { if (av && av.avaliadorNome) addAtivo(av.avaliadorNome, av.avaliadorTurma, av.avaliadorUid); });
+
+            // 2. Calcula Nota 1, Nota 2 (meta 50% presença), Nota 3 (ENEM), Média e contagem com isolamento estrito por turma real
+            const META_PRESENCA = 0.5;
+            const simCache = window.simuladoEnemFirestoreCache || {};
+            const resultados = listaBase.map(aluno => {
+                const ct = aluno.turmaCod || "N/I";
+                const knAluno = norm(aluno.nome);
+                let n1 = null, n2 = null, n3 = null;
+                let ndocRecebidas = 0, ndiscRecebidas = 0, totalG = 0;
+
+                if (aluno.apresentando && aluno.meuTrabalhoCod && aluno.meuTrabalhoCod !== "-") {
+                    const avalsDocG = avaliacoesBancaDocente.filter(ad => {
+                        if (ad.codTrabalho !== aluno.meuTrabalhoCod) return false;
+                        const tmReal = window.detectarTurmaRealAvaliacaoMargot(ad.codTrabalho, ad.turma, ad.indivs || []);
+                        return Boolean(tmReal && ct && ct !== "N/I" && tmReal === ct);
+                    });
+                    const avalsDiscG = avaliacoesBancaDiscentes.filter(ad => {
+                        if (ad.projetoAvaliadoCod !== aluno.meuTrabalhoCod) return false;
+                        const tmReal = window.detectarTurmaRealAvaliacaoMargot(ad.projetoAvaliadoCod, ad.projetoAvaliadoTurma, ad.notasIndividuais || []);
+                        return Boolean(tmReal && ct && ct !== "N/I" && tmReal === ct);
+                    });
+                    totalG = avalsDocG.length + avalsDiscG.length;
+
+                    const vDoc = avalsDocG.map(a => parseFloat(a.mediaTrabalho)).filter(v => !isNaN(v));
+                    const vDisc = avalsDiscG.map(a => parseFloat(a.mediaProjeto)).filter(v => !isNaN(v));
+                    const mDoc = vDoc.length > 0 ? vDoc.reduce((s, v) => s + v, 0) / vDoc.length : null;
+                    const mDisc = vDisc.length > 0 ? vDisc.reduce((s, v) => s + v, 0) / vDisc.length : null;
+                    if (mDoc !== null && mDisc !== null) n1 = Number(((mDoc + mDisc) / 2).toFixed(1));
+                    else if (mDoc !== null) n1 = Number(mDoc.toFixed(1));
+                    else if (mDisc !== null) n1 = Number(mDisc.toFixed(1));
+
+                    let somaAp = 0, qtdAp = 0;
+                    avalsDocG.forEach(av => {
+                        const lista = typeof window.normalizarListaIndividuaisAvaliacao === "function"
+                            ? window.normalizarListaIndividuaisAvaliacao(av.codTrabalho, av.turma, av.indivs || []) : (av.indivs || []);
+                        const match = lista.find(i => norm(i.aluno) === knAluno)
+                            || lista.find(i => nomesBatem(i.aluno, aluno.nome, ct, ct));
+                        if (!match) return;
+                        const ms = String(match.mediaIndiv || "").toLowerCase();
+                        if (match.ausenteMostra || ms.includes("ausente") || match.avaliandoColegas || ms.includes("avaliando")) return;
+                        const v = parseFloat(match.mediaIndiv);
+                        if (!isNaN(v)) { somaAp += v; qtdAp++; ndocRecebidas++; }
+                    });
+                    avalsDiscG.forEach(av => {
+                        const lista = typeof window.normalizarListaIndividuaisAvaliacao === "function"
+                            ? window.normalizarListaIndividuaisAvaliacao(av.projetoAvaliadoCod, av.projetoAvaliadoTurma, av.notasIndividuais || []) : (av.notasIndividuais || []);
+                        const match = lista.find(i => norm(i.aluno) === knAluno)
+                            || lista.find(i => nomesBatem(i.aluno, aluno.nome, ct, ct));
+                        if (!match) return;
+                        const ms = String(match.media || "").toLowerCase();
+                        if (match.ausenteMostra || ms.includes("ausente") || match.avaliandoColegas || ms.includes("avaliando")) return;
+                        const v = parseFloat(match.media);
+                        if (!isNaN(v)) { somaAp += v; qtdAp++; ndiscRecebidas++; }
+                    });
+
+                    if (qtdAp > 0 && totalG > 0) {
+                        const fator = Math.min(1, (qtdAp / totalG) / META_PRESENCA);
+                        n2 = Number(((somaAp / qtdAp) * fator).toFixed(1));
+                    } else if (totalG > 0) {
+                        n2 = 0.0;
+                    }
+                }
+
+                const avalsFeitas = avaliacoesBancaDiscentes.filter(ad => {
+                    if (norm(ad.avaliadorNome) === knAluno) return true;
+                    return nomesBatem(ad.avaliadorNome, aluno.nome, ad.avaliadorTurma, ct);
+                }).length;
+
+                let regSim = aluno.uid ? simCache[aluno.uid] : null;
+                if (!regSim) {
+                    const uMatch = Object.values(usuariosCache).find(u => u && norm(u.nome) === knAluno && (!ct || ct === "N/I" || !codTurma(u.turma) || codTurma(u.turma) === ct))
+                        || Object.values(usuariosCache).find(u => u && norm(u.nome) === knAluno)
+                        || Object.values(usuariosCache).find(u => u && nomesBatem(u.nome, aluno.nome, u.turma, ct));
+                    if (uMatch && simCache[uMatch.uid]) regSim = simCache[uMatch.uid];
+                }
+                if (regSim && Number(regSim.tentativas) > 0) {
+                    const ac = Number(regSim.acertos) || 0;
+                    const tn = Number(regSim.tentativas) || 0;
+                    n3 = regSim.notaFinal != null ? Number(parseFloat(regSim.notaFinal).toFixed(1))
+                        : Number((ac >= 10 ? Math.max(5.0, Math.min(10, (ac / tn) * 10)) : Math.min(10, (ac / tn) * 10)).toFixed(1));
+                }
+
+                const v1 = n1 !== null ? n1 : 0.0;
+                const v2 = n2 !== null ? n2 : 0.0;
+                const v3 = n3 !== null ? n3 : 0.0;
+                const media3 = Number(((v1 + v2 + v3) / 3.0).toFixed(1));
+
+                return {
+                    nome: aluno.nome,
+                    turma: ct,
+                    serie: serieOf(ct),
+                    apresentando: aluno.apresentando,
+                    bancada: aluno.meuTrabalhoCod,
+                    tituloTrabalho: aluno.meuTrabalhoTema,
+                    totalGrupo: totalG,
+                    avalsFeitas,
+                    ndocRecebidas,
+                    ndiscRecebidas,
+                    n1, n2, n3, media3
+                };
+            });
+
+            const agora = new Date();
+            const geradoEm = agora.toLocaleDateString("pt-BR") + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            let brasaoUrl = "";
+            try { brasaoUrl = new URL("brasao-margot.jpg", window.location.href).href; } catch (e) { brasaoUrl = "brasao-margot.jpg"; }
+
+            const tituloFiltro = filtroTurno === "todas"
+                ? "Edições Vespertino (24/11/2026) &amp; Matutino (02/12/2026)"
+                : (filtroTurno === "tarde" ? "Edição Vespertino — 24/11/2026" : (filtroTurno === "manha" ? "Edição Matutino — 02/12/2026" : ("Turma " + filtroTurno)));
+
+            const CSS_PDF = `
+              @page { size: A4 portrait; margin: 13mm 13mm 15mm 13mm; }
+              * { box-sizing: border-box; }
+              body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 0; font-size: 9.8pt; line-height: 1.66; letter-spacing: 0.032em; background: #ffffff; }
+              .no-print { background: #0f172a; color: #ffffff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 0; z-index: 999; }
+              .no-print button { background: #0284c7; color: #ffffff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; letter-spacing: 0.02em; }
+              .page-wrap { max-width: 820px; margin: 0 auto; padding: 14px 16px; }
+              @media print { .no-print { display: none !important; } .page-wrap { max-width: none; padding: 0; } }
+              .doc-header { display: flex; align-items: center; gap: 14px; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 11px; margin-bottom: 14px; }
+              .doc-header img { width: 60px; height: 60px; object-fit: contain; }
+              .doc-header-text { flex: 1; }
+              .gov { font-size: 7.9pt; font-weight: 700; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.5; }
+              .escola { font-size: 11.6pt; font-weight: 800; color: #0f172a; margin: 3px 0; letter-spacing: 0.035em; line-height: 1.45; }
+              .sub { font-size: 8.4pt; color: #475569; letter-spacing: 0.03em; line-height: 1.55; }
+              .title-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-left: 5px solid #1e3a8a; border-radius: 6px; padding: 11px 15px; margin-bottom: 14px; }
+              .title-box h1 { margin: 0 0 5px 0; font-size: 12.2pt; color: #1e3a8a; letter-spacing: 0.035em; line-height: 1.45; }
+              .title-box p { margin: 0; font-size: 8.5pt; color: #334155; letter-spacing: 0.03em; line-height: 1.62; }
+              .comp-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 6px; padding: 11px 15px; margin-bottom: 14px; font-size: 8.4pt; color: #1e293b; line-height: 1.68; letter-spacing: 0.03em; }
+              .comp-box strong.ttl { display: block; color: #0369a1; font-size: 8.8pt; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.045em; }
+              .comp-box ul { margin: 4px 0 0 0; padding-left: 18px; }
+              .comp-box li { margin-bottom: 6px; }
+              .bncc-section { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 6px; padding: 11px 15px; margin-bottom: 16px; page-break-before: always; }
+              .bncc-section-ttl { display: block; color: #1e3a8a; font-size: 8.9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.045em; margin-bottom: 4px; }
+              .bncc-section-sub { font-size: 8.1pt; color: #475569; margin: 0 0 10px 0; line-height: 1.58; letter-spacing: 0.028em; }
+              .bncc-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 13px; margin-bottom: 9px; page-break-inside: avoid; }
+              .bncc-card-hdr { font-size: 8.7pt; font-weight: 800; margin-bottom: 5px; letter-spacing: 0.035em; line-height: 1.45; }
+              .bncc-resumo { padding: 7px 10px; border-radius: 0 5px 5px 0; font-size: 8.3pt; color: #0f172a; line-height: 1.65; letter-spacing: 0.03em; margin-bottom: 6px; }
+              .bncc-hab { font-size: 7.9pt; color: #334155; line-height: 1.62; letter-spacing: 0.026em; margin: 4px 0; }
+              .kpi-row { display: flex; gap: 9px; margin-bottom: 15px; page-break-inside: avoid; }
+              .kpi { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 10px; text-align: center; }
+              .kpi .v { font-size: 13.5pt; font-weight: 800; color: #1e3a8a; letter-spacing: 0.03em; }
+              .kpi .l { font-size: 7.3pt; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.045em; margin-top: 2px; }
+              .serie-section { margin-bottom: 16px; }
+              .serie-title { background: #1e3a8a; color: #ffffff; padding: 8px 14px; border-radius: 6px; font-weight: 800; font-size: 10.2pt; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; page-break-after: avoid; }
+              .serie-badge { background: rgba(255,255,255,0.2); padding: 2px 10px; border-radius: 999px; font-size: 8.3pt; }
+              .turma-block { margin-bottom: 14px; }
+              .turma-block.nova-pagina { page-break-before: always; }
+              .turma-header { background: #e2e8f0; color: #0f172a; padding: 7px 12px; font-weight: 800; font-size: 9.5pt; letter-spacing: 0.038em; border-radius: 5px; border-left: 4px solid #1e3a8a; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; page-break-after: avoid; }
+              .turma-count { color: #1e40af; font-size: 8.4pt; font-weight: 700; }
+              .trab-group { margin-bottom: 10px; page-break-inside: avoid; }
+              .trab-header { background: #eff6ff; color: #1e3a8a; padding: 5.5px 10px; font-weight: 700; font-size: 8.6pt; letter-spacing: 0.032em; line-height: 1.5; border: 1px solid #bfdbfe; border-bottom: none; border-left: 3.5px solid #1e3a8a; border-radius: 4px 4px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+              .trab-header.sem-apres { background: #fefce8; color: #854d0e; border-color: #fde68a; border-left-color: #ca8a04; }
+              .trab-cod { font-weight: 800; white-space: nowrap; }
+              .trab-tema { flex: 1; font-weight: 600; color: #1e293b; }
+              .trab-meta { font-size: 7.7pt; font-weight: 700; color: #1e40af; white-space: nowrap; }
+              table { width: 100%; border-collapse: collapse; font-size: 8.9pt; letter-spacing: 0.03em; line-height: 1.58; }
+              th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 7px 9px; border: 1px solid #cbd5e1; font-size: 8pt; letter-spacing: 0.04em; }
+              td { padding: 6.5px 9px; border: 1px solid #e2e8f0; line-height: 1.55; letter-spacing: 0.03em; }
+              tr:nth-child(even) td { background: #f8fafc; }
+              .col-num { text-align: center; color: #64748b; font-weight: 700; }
+              .col-nome { font-weight: 600; color: #0f172a; }
+              .col-n { text-align: center; color: #334155; font-variant-numeric: tabular-nums; }
+              .col-med { text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+              .nota-alta { color: #15803d; background: #f0fdf4 !important; }
+              .nota-baixa { color: #b45309; background: #fffbeb !important; }
+              .badge-crit { background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 7.4pt; }
+              .badge-mod  { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 7.4pt; }
+              .footer-sign { margin-top: 22px; padding-top: 12px; border-top: 1.5px solid #cbd5e1; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8.3pt; color: #475569; line-height: 1.62; letter-spacing: 0.028em; page-break-inside: avoid; }
+              .sign-line { width: 240px; border-top: 1.5px solid #334155; padding-top: 5px; text-align: center; color: #0f172a; }
+            `;
+
+            const seriesOrder = ["1º Ano do Ensino Médio", "2º Ano do Ensino Médio", "3º Ano do Ensino Médio", "Outras / Não Informada"];
+            let htmlDoc = "";
+
+            if (modo === "redflag") {
+                const rfList = resultados.filter(r => passaFiltroTurma(r.turma) && r.apresentando && (r.ndocRecebidas + r.ndiscRecebidas) > 0 && r.avalsFeitas === 0);
+                const rfCrit = rfList.filter(r => r.ndocRecebidas === 0);
+                const rfMod = rfList.filter(r => r.ndocRecebidas > 0);
+                const bySerie = {};
+                rfList.forEach(x => {
+                    bySerie[x.serie] = bySerie[x.serie] || {};
+                    bySerie[x.serie][x.turma] = bySerie[x.serie][x.turma] || [];
+                    bySerie[x.serie][x.turma].push(x);
+                });
+                let turmaIdxGlobal = 0;
+                const secHtml = seriesOrder.map(serie => {
+                    const tmap = bySerie[serie];
+                    if (!tmap) return "";
+                    const totS = Object.values(tmap).reduce((a, b) => a + b.length, 0);
+                    const tblocks = Object.keys(tmap).sort().map(tm => {
+                        const itensTm = tmap[tm];
+                        const byTrab = {};
+                        itensTm.forEach(x => {
+                            const cod = x.bancada || "SEM-APRESENTACAO";
+                            byTrab[cod] = byTrab[cod] || [];
+                            byTrab[cod].push(x);
+                        });
+                        const clsPg = quebrarPorTurma ? " nova-pagina" : "";
+                        turmaIdxGlobal++;
+                        let seq = 0;
+                        const trabHtml = Object.keys(byTrab).sort().map(cod => {
+                            const grp = byTrab[cod].sort((a, b) => ((a.ndocRecebidas > 0) - (b.ndocRecebidas > 0)) || norm(a.nome).localeCompare(norm(b.nome)));
+                            const rows = grp.map(x => {
+                                seq++;
+                                const crit = x.ndocRecebidas === 0;
+                                const badge = crit ? "<span class='badge-crit'>CRÍTICO (Só colegas)</span>" : "<span class='badge-mod'>MODERADO (Com docente)</span>";
+                                return `<tr><td class='col-num'>${seq}</td><td class='col-nome'>${esc(x.nome)}</td><td class='col-n'>${x.ndocRecebidas}</td><td class='col-n'>${x.ndiscRecebidas}</td><td class='col-n'>${fmtNota(x.n2)}</td><td class='col-n'>${badge}</td></tr>`;
+                            }).join("");
+                            return `<div class="trab-group"><div class="trab-header" style="background:#fef2f2;border-color:#fecaca;border-left-color:#991b1b;color:#991b1b;"><span class="trab-cod">${esc(cod)}</span><span class="trab-tema">${esc(grp[0].tituloTrabalho || cod)}</span><span class="trab-meta" style="color:#991b1b;">${grp.length} alerta${grp.length === 1 ? "" : "s"}</span></div><table><thead><tr><th style="width:34px;text-align:center;">Nº</th><th>Estudante Avaliado(a) (0 avaliações feitas)</th><th style="width:58px;text-align:center;">Doc.</th><th style="width:66px;text-align:center;">Colegas</th><th style="width:62px;text-align:center;">Nota 2</th><th style="width:142px;text-align:center;">Nível de Alerta</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+                        }).join("");
+                        return `<div class="turma-block${clsPg}"><div class="turma-header" style="border-left-color:#991b1b;"><span>Turma ${esc(tm)} — ${esc(serie)}</span><span class="turma-count" style="color:#991b1b;">${itensTm.length} alerta${itensTm.length === 1 ? "" : "s"}</span></div>${trabHtml}</div>`;
+                    }).join("");
+                    return `<section class="serie-section">${!quebrarPorTurma ? `<div class="serie-title" style="background:#991b1b;"><span>${esc(serie)}</span><span class="serie-badge">${totS} alertas</span></div>` : ""}${tblocks}</section>`;
+                }).join("");
+
+                htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Alerta Red Flag — 1ª Mostra de Sociologia (2026)</title><style>${CSS_PDF}</style></head><body>
+                  <div class="no-print"><span>🚩 <strong>Relatório Red Flag — ${tituloFiltro}</strong> (Gerado em ${geradoEm})</span><button type="button" onclick="window.print()">🖨️ Salvar em PDF / Imprimir</button></div>
+                  <div class="page-wrap">
+                    <div class="doc-header" style="border-bottom-color:#991b1b;">
+                      <img src="${brasaoUrl}" alt="Brasão" onerror="this.style.display='none'">
+                      <div class="doc-header-text">
+                        <div class="gov" style="color:#991b1b;">Auditoria Pedagógica &bull; EEEM Prof.ª Margot Terezinha Noal Giacomazzi</div>
+                        <div class="escola">Relatório Red Flag — Avaliados como Apresentadores com 0 Avaliações Feitas</div>
+                        <div class="sub">1ª Mostra de Sociologia (${tituloFiltro}) &bull; Prof. Dr. Rafael Bennertz &bull; Gerado em: ${geradoEm}</div>
+                      </div>
+                    </div>
+                    <div class="comp-box" style="border-left-color:#dc2626; background:#fef2f2;">
+                      <strong class="ttl" style="color:#991b1b;">Critério de Auditoria (Red Flag)</strong>
+                      <ul>
+                        <li><strong>🔴 Crítico (Só colegas — 0 avaliações docentes):</strong> estudante recebeu nota de apresentação apenas de colegas, mas não registrou nenhuma avaliação no site — maior indício de erro de preenchimento, avaliação de ausente ou má prática dos colegas.</li>
+                        <li><strong>🟡 Moderado (Com avaliação docente):</strong> estudante foi avaliado por professor(a) na bancada (presença confirmada), mas não cumpriu a etapa de avaliar colegas (ou utilizou o dispositivo de outro estudante).</li>
+                      </ul>
+                    </div>
+                    <div class="kpi-row">
+                      <div class="kpi"><div class="v" style="color:#991b1b;">${rfList.length}</div><div class="l">Total de Alertas</div></div>
+                      <div class="kpi"><div class="v" style="color:#dc2626;">${rfCrit.length}</div><div class="l">Críticos (Só Colegas)</div></div>
+                      <div class="kpi"><div class="v" style="color:#b45309;">${rfMod.length}</div><div class="l">Moderados (Com Docente)</div></div>
+                    </div>
+                    ${secHtml || '<p style="text-align:center;color:#475569;padding:24px;">Nenhum alerta Red Flag localizado para o filtro selecionado.</p>'}
+                    <div class="footer-sign"><div><strong>Auditoria consolidada da 1ª Mostra de Sociologia (2026).</strong><br>EEEM Prof.ª Margot Terezinha Noal Giacomazzi — Canoas / RS &nbsp;|&nbsp; <strong>PDF gerado em:</strong> ${geradoEm}.</div><div class="sign-line"><strong>Prof. Dr. Rafael Bennertz</strong><br>Organização &amp; Curadoria Pedagógica</div></div>
+                  </div></body></html>`;
+            } else {
+                const filtrados = resultados.filter(r => passaFiltroTurma(r.turma) && (baseAlunos === "todos" || r.avalsFeitas > 0));
+                const bySerie = {};
+                filtrados.forEach(a => {
+                    bySerie[a.serie] = bySerie[a.serie] || {};
+                    bySerie[a.serie][a.turma] = bySerie[a.serie][a.turma] || [];
+                    bySerie[a.serie][a.turma].push(a);
+                });
+
+                const bnccCardsHtml = window.MARGOT_DESCRICOES_BNCC_AREAS.map(ar => `
+                    <div class="bncc-card" style="border-left: 4px solid ${ar.cor};">
+                        <div class="bncc-card-hdr" style="color: ${ar.cor};">${esc(ar.area)} (${esc(ar.sigla)}) — <span style="font-weight: 600; color: #475569;">${esc(ar.disciplinas)}</span></div>
+                        <div class="bncc-resumo" style="background: ${ar.bg}; border-left: 3px solid ${ar.cor};"><strong>Texto para o Diário de Classe (${ar.resumo.length} caracteres):</strong> ${esc(ar.resumo)}</div>
+                        ${ar.habilidades.map(h => `<div class="bncc-hab"><strong>${esc(h.cod)}:</strong> <em>${esc(h.desc)}</em></div>`).join("")}
+                    </div>
+                `).join("");
+
+                let turmaIdxGlobal = 0;
+                const sectionsHtml = seriesOrder.map(serie => {
+                    const tmap = bySerie[serie];
+                    if (!tmap) return "";
+                    const totS = Object.values(tmap).reduce((a, b) => a + b.length, 0);
+                    const tblocks = Object.keys(tmap).sort().map(tm => {
+                        const alunosTm = tmap[tm];
+                        const byTrab = {};
+                        alunosTm.forEach(a => {
+                            const cod = a.bancada || "SEM-APRESENTACAO";
+                            byTrab[cod] = byTrab[cod] || [];
+                            byTrab[cod].push(a);
+                        });
+                        const codsOrdenados = Object.keys(byTrab).sort((a, b) => {
+                            if (a === "SEM-APRESENTACAO") return 1;
+                            if (b === "SEM-APRESENTACAO") return -1;
+                            return a.localeCompare(b);
+                        });
+                        const clsPg = quebrarPorTurma ? " nova-pagina" : "";
+                        turmaIdxGlobal++;
+                        let seq = 0;
+                        const trabBlocks = codsOrdenados.map(cod => {
+                            const grp = byTrab[cod].sort((a, b) => norm(a.nome).localeCompare(norm(b.nome)));
+                            const isSem = cod === "SEM-APRESENTACAO";
+                            const rows = grp.map(a => {
+                                seq++;
+                                const mCls = a.media3 >= 6.0 ? "nota-alta" : "nota-baixa";
+                                return `<tr><td class='col-num'>${seq}</td><td class='col-nome'>${esc(a.nome)}</td><td class='col-n'>${fmtNota(a.n1)}</td><td class='col-n'>${fmtNota(a.n2)}</td><td class='col-n'>${fmtNota(a.n3)}</td><td class='col-med ${mCls}'>${fmtNota(a.media3)}</td></tr>`;
+                            }).join("");
+                            const meta = `${grp.length} estudante${grp.length === 1 ? "" : "s"}${!isSem ? ` &bull; ${grp[0].totalGrupo} aval. do grupo &bull; N1: ${fmtNota(grp[0].n1)}` : ""}`;
+                            return `<div class="trab-group"><div class="trab-header${isSem ? " sem-apres" : ""}"><span class="trab-cod">${esc(isSem ? "Sem Apresentação" : cod)}</span><span class="trab-tema">${esc(grp[0].tituloTrabalho || cod)}</span><span class="trab-meta">${meta}</span></div><table><thead><tr><th style="width:36px;text-align:center;">Nº</th><th>Nome Completo do(a) Estudante</th><th style="width:66px;text-align:center;">Nota 1</th><th style="width:66px;text-align:center;">Nota 2</th><th style="width:66px;text-align:center;">Nota 3</th><th style="width:76px;text-align:center;">Média</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+                        }).join("");
+                        const qtdTrabs = codsOrdenados.filter(c => c !== "SEM-APRESENTACAO").length;
+                        const rotuloQtd = baseAlunos === "presentes" ? `presente${alunosTm.length === 1 ? "" : "s"}` : `cadastrado${alunosTm.length === 1 ? "" : "s"}`;
+                        return `<div class="turma-block${clsPg}"><div class="turma-header"><span>Turma ${esc(tm)} — ${esc(serie)}</span><span class="turma-count">${alunosTm.length} estudante${alunosTm.length === 1 ? "" : "s"} ${rotuloQtd} &bull; ${qtdTrabs} trabalho${qtdTrabs === 1 ? "" : "s"}</span></div>${trabBlocks}</div>`;
+                    }).join("");
+                    const hdrBreak = (quebrarPorTurma && turmaIdxGlobal > Object.keys(tmap).length) ? "" : "";
+                    return `<section class="serie-section">${!quebrarPorTurma ? `<div class="serie-title"><span>${esc(serie)}</span><span class="serie-badge">${totS} estudantes</span></div>` : ""}${tblocks}</section>`;
+                }).join("");
+
+                const q1 = bySerie["1º Ano do Ensino Médio"] ? Object.values(bySerie["1º Ano do Ensino Médio"]).reduce((a, b) => a + b.length, 0) : 0;
+                const q2 = bySerie["2º Ano do Ensino Médio"] ? Object.values(bySerie["2º Ano do Ensino Médio"]).reduce((a, b) => a + b.length, 0) : 0;
+                const q3 = bySerie["3º Ano do Ensino Médio"] ? Object.values(bySerie["3º Ano do Ensino Médio"]).reduce((a, b) => a + b.length, 0) : 0;
+
+                htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Lista de Presença e Boletim de Notas — 1ª Mostra de Sociologia (2026)</title><style>${CSS_PDF}</style></head><body>
+                  <div class="no-print"><span>📑 <strong>Boletim Oficial de Presença e Notas por Turma + BNCC</strong> (${filtrados.length} estudantes • Gerado em ${geradoEm})</span><button type="button" onclick="window.print()">🖨️ Salvar em PDF / Imprimir</button></div>
+                  <div class="page-wrap">
+                    <div class="doc-header">
+                      <img src="${brasaoUrl}" alt="Brasão" onerror="this.style.display='none'">
+                      <div class="doc-header-text">
+                        <div class="gov">Governo do Estado do Rio Grande do Sul &bull; Secretaria da Educação (SEDUC/RS) &bull; 27ª CRE</div>
+                        <div class="escola">Escola Estadual de Ensino Médio Prof.ª Margot Terezinha Noal Giacomazzi</div>
+                        <div class="sub">Canoas / RS &bull; Componente Curricular: Sociologia &bull; Organização: Prof. Dr. Rafael Bennertz</div>
+                      </div>
+                    </div>
+                    <div class="title-box">
+                      <h1>Lista Oficial de Presença, Boletim de Notas por Turma e Descrições BNCC</h1>
+                      <p><strong>Edições da Mostra:</strong> ${tituloFiltro} &nbsp;|&nbsp; <strong>Base:</strong> ${baseAlunos === "presentes" ? "Estudantes com avaliações registradas na Banca Discente" : "Todos os estudantes cadastrados nas turmas"} &nbsp;|&nbsp; <strong>Gerado em:</strong> ${geradoEm}</p>
+                    </div>
+                    <div class="comp-box">
+                      <strong class="ttl">Composição das 3 Notas da 1ª Mostra de Sociologia e Cálculo da Média</strong>
+                      <ul>
+                        <li><strong>Nota 1 — Nota do Trabalho (Grupo):</strong> média coletiva da bancada (4 critérios: Rigor Teórico, Articulação com Canoas, Caixa-Exposição/Visual e 3 Perguntas da Tampa), integrando Banca Docente e Banca Discente (igual para todo o grupo expositor).</li>
+                        <li><strong>Nota 2 — Nota da Apresentação (Individual):</strong> avalia o desempenho oral de cada estudante (<em>Domínio do Conteúdo</em> + <em>Postura</em>). Como a equipe faz rodízio na bancada para que todos possam também avaliar os colegas, adotou-se a <strong>meta de 50% de presença</strong> nas avaliações recebidas pelo grupo: quem apresentou em <strong>50% ou mais</strong> das avaliações mantém <strong>100% da sua média oral</strong>; quem apresentou em menos de 50% tem a nota ajustada proporcionalmente à presença (<em>exemplo:</em> se o grupo recebeu 10 avaliações e o estudante apresentou em 5 ou mais, recebe sua média integral; se apresentou em apenas 2, recebe 40% da sua média; se não apresentou nenhuma vez, fica com <code>0,0</code>).</li>
+                        <li><strong>Nota 3 — Nota do Simulado ENEM:</strong> nota proporcional aos acertos/tentativas nas questões sociológicas do ENEM vinculadas à Mostra (com piso pedagógico de 5,0 ao atingir 10 acertos).</li>
+                        <li><strong>Média das Três Notas:</strong> média aritmética simples <code>(Nota 1 + Nota 2 + Nota 3) &divide; 3</code>. Campos marcados com <strong>“—”</strong> indicam componente ainda não registrado ou sem apresentação vinculada (computado como <code>0,0</code> na média).</li>
+                      </ul>
+                    </div>
+                    <div class="bncc-section">
+                      <span class="bncc-section-ttl">Descrições Sugeridas por Área da BNCC para Registro no Diário de Classe</span>
+                      <p class="bncc-section-sub">Textos enxutos (entre 266 e 279 caracteres, adequados ao limite de caracteres dos diários) acompanhados da redação integral das duas habilidades oficiais da BNCC para docentes das diferentes áreas que incorporarem as notas da Mostra em seus componentes curriculares.</p>
+                      ${bnccCardsHtml}
+                    </div>
+                    <div class="kpi-row">
+                      <div class="kpi"><div class="v">${filtrados.length}</div><div class="l">${baseAlunos === "presentes" ? "Estudantes Presentes" : "Estudantes Listados"}</div></div>
+                      <div class="kpi"><div class="v">${q1}</div><div class="l">1º Ano</div></div>
+                      <div class="kpi"><div class="v">${q2}</div><div class="l">2º Ano</div></div>
+                      <div class="kpi"><div class="v">${q3}</div><div class="l">3º Ano</div></div>
+                      <div class="kpi"><div class="v">${avaliacoesBancaDiscentes.length}</div><div class="l">Avaliações Discentes</div></div>
+                    </div>
+                    ${sectionsHtml || '<p style="text-align:center;color:#475569;padding:24px;">Nenhum registro encontrado para o filtro selecionado. Clique em "Atualizar da Nuvem" e tente novamente.</p>'}
+                    <div class="footer-sign">
+                      <div>
+                        <strong>Documento oficial consolidado a partir dos registros da 1ª Mostra de Sociologia (Vespertino 24/11/2026 &amp; Matutino 02/12/2026).</strong><br>
+                        EEEM Prof.ª Margot Terezinha Noal Giacomazzi — Canoas / RS &nbsp;|&nbsp; <strong>PDF gerado em:</strong> ${geradoEm}.
+                      </div>
+                      <div class="sign-line">
+                        <strong>Prof. Dr. Rafael Bennertz</strong><br>
+                        Organização &amp; Curadoria Pedagógica
+                      </div>
+                    </div>
+                  </div>
+                </body></html>`;
+            }
+
+            const win = window.open("", "_blank", "width=980,height=840");
+            if (!win) {
+                mostrarNotificacao("⚠️ Pop-up bloqueado pelo navegador. Autorize pop-ups para este site para abrir a visualização de impressão/PDF.", "aviso");
+                return;
+            }
+            win.document.write(htmlDoc);
+            win.document.close();
+            setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 450);
+        };
 
         function gerarTextoRelatorioPedagógicoHTML() {
             const dataHoje = new Date().toLocaleDateString("pt-BR", { day: '2-digit', month: 'long', year: 'numeric' });
@@ -23215,6 +24263,13 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
                 const bancaSalva = localStorage.getItem("margot_avaliacoes_banca_docente");
                 if (bancaSalva) {
                     avaliacoesBancaDocente = JSON.parse(bancaSalva);
+                    if (typeof window.normalizarListaIndividuaisAvaliacao === "function") {
+                        avaliacoesBancaDocente.forEach(av => {
+                            if (av && Array.isArray(av.indivs)) {
+                                av.indivs = window.normalizarListaIndividuaisAvaliacao(av.codTrabalho, av.turma, av.indivs);
+                            }
+                        });
+                    }
                     renderizarTabelaBancaDocente();
                 }
             } catch (e) {
@@ -23738,6 +24793,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         // RESPOSTA ENEM (INTERATIVO PARA VISITANTES E ESTUDANTES LOGADOS)
         // =========================================================================
         function responderEnem(qid, letraEscolhida, letraCorreta, opNum) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             // Regra de Tentativa Única: Não pode responder se já tentou!
             if ((window.simuladoData && window.simuladoData.respondidas[qid]) || estadoQuestoes[qid]) {
                 mostrarNotificacao("⚠️ Você já respondeu a esta questão!", "aviso");
@@ -23867,6 +24926,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
 
         // 2. TENTATIVA ÚNICA: Resposta no Diagnóstico da Escola
         function responderDiag(qid, letraEscolhida, letraCorreta, painelTitulo) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             if (estadoQuestoes[qid]) {
                 mostrarNotificacao("⚠️ Você já respondeu a este desafio do diagnóstico!", "aviso");
                 return;
@@ -24340,9 +25403,16 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         let turmaAtivaDocente = {};
 
         function carregarIntegrantesBanca(turmaEscolhida) {
-            const rawVal = document.getElementById("bancaSelectTrabalho").value;
+            const selBanca = document.getElementById("bancaSelectTrabalho");
+            const rawVal = selBanca ? selBanca.value : "";
             const container = document.getElementById("bancaIntegrantesContainer");
             const campos = document.getElementById("bancaCamposAvaliacao");
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (selBanca) selBanca.value = "";
+                if (campos) campos.style.display = "none";
+                abrirModalPrazoExpirado();
+                return;
+            }
             if (!rawVal || !container) {
                 if (campos) campos.style.display = "none";
                 return;
@@ -24416,6 +25486,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         }
 
         function salvarAvaliacaoBancaDocente() {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                abrirModalPrazoExpirado();
+                return;
+            }
             const prof = document.getElementById("bancaNomeProfessor").value.trim();
             const rawTrabalho = document.getElementById("bancaSelectTrabalho").value;
             const codTrabalho = rawTrabalho.includes("__") ? rawTrabalho.split("__")[0] : rawTrabalho;
@@ -24917,6 +25991,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
 
         // ETAPA 1: Selecionar alternativa (A-E) sem submeter ainda
         window.selecionarAlternativaEnem = function (qid, letra) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === 'function') window.abrirModalPrazoExpirado();
+                return;
+            }
             var box = document.getElementById('box-' + qid);
             if (!box) return;
             letra = String(letra || '').toUpperCase();
@@ -24965,6 +26043,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
 
         // ETAPA 2: Confirmar e enviar a resposta do visitante
         window.confirmarRespostaEnem = function (qid) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === 'function') window.abrirModalPrazoExpirado();
+                return;
+            }
             var box = document.getElementById('box-' + qid);
             if (!box) return;
 
@@ -27119,6 +28201,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         }
 
         window.selecionarAlternativaEnemFicha = function (qid, letra) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var wrap = document.getElementById("ficha-enem-wrap-" + qid);
             if (!wrap) return;
             if (questaoEnemDaOpcaoRespondida( parseInt((/-o(\d+)-/.exec(qid) || [0,0])[1], 10) )) {
@@ -27147,6 +28233,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         };
 
         window.confirmarRespostaEnemFicha = function (qid) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var wrap = document.getElementById("ficha-enem-wrap-" + qid);
             if (!wrap) return;
             var letra = wrap.getAttribute("data-selected");
@@ -27175,6 +28265,14 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         // Sobrescreve carregarIntegrantesDiscente para incluir a Questão ENEM e resetar painel de pendências
         var origCarregarIntegrantesDiscente = window.carregarIntegrantesDiscente;
         window.carregarIntegrantesDiscente = function (turmaEscolhida) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                var selBloq = document.getElementById("discSelectTrabalho");
+                var camposBloq = document.getElementById("discCamposAvaliacao");
+                if (selBloq) selBloq.value = "";
+                if (camposBloq) camposBloq.style.display = "none";
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             if (typeof origCarregarIntegrantesDiscente === "function") {
                 origCarregarIntegrantesDiscente(turmaEscolhida);
             }
@@ -27200,6 +28298,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         // Sobrescreve salvarAvaliacaoBancaDiscente com diagnóstico completo de TODOS os itens faltantes
         var origSalvarAvaliacaoBancaDiscente = window.salvarAvaliacaoBancaDiscente;
         window.salvarAvaliacaoBancaDiscente = function () {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var diag = window.atualizarEstadoEnvioDiscente(true);
             if (!diag.valido) {
                 var painel = document.getElementById("discPainelPendenciasEnvio");
@@ -27226,6 +28328,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         // Sobrescreve salvarAvaliacaoBancaDocente com diagnóstico completo de TODOS os itens faltantes
         var origSalvarAvaliacaoBancaDocente = window.salvarAvaliacaoBancaDocente;
         window.salvarAvaliacaoBancaDocente = function () {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var diag = window.atualizarEstadoEnvioDocente(true);
             if (!diag.valido) {
                 var painel = document.getElementById("docPainelPendenciasEnvio");
@@ -27652,6 +28758,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         };
 
         window.selecionarAlternativaSimuladoTab = function (qid, letra) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var card = document.getElementById("sim-card-" + qid);
             if (!card) return;
             var mOp = /-o(\d+)-/.exec(qid);
@@ -27679,6 +28789,10 @@ window.DADOS_TRABALHOS = DADOS_TRABALHOS;
         };
 
         window.confirmarRespostaSimuladoTab = function (qid) {
+            if (window.MARGOT_PRAZO_ENCERRADO) {
+                if (typeof window.abrirModalPrazoExpirado === "function") window.abrirModalPrazoExpirado();
+                return;
+            }
             var card = document.getElementById("sim-card-" + qid);
             if (!card) return;
             var letra = card.getAttribute("data-selected");
